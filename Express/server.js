@@ -34,11 +34,68 @@ pool.getConnection()
 
 
 // Récupère touts les utilisateurs
-app.get('/users', async (req, res) => {
+app.get('/getUsers', async (req, res) => {
   let conn;
   try {
     conn = await pool.getConnection();
     const rows = await conn.query('SELECT * FROM users');
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Erreur serveur');
+  } finally {
+    if (conn) conn.release();
+  }
+});
+
+// Récupère utilisateur selon son id
+app.get('/getUser/:userId', async (req, res) => {
+  const userId = req.params.userId;
+  let conn;
+
+  try {
+    conn = await pool.getConnection();
+
+    const [rows] = await conn.query('SELECT * FROM users WHERE id = ?', [userId]);
+
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Erreur serveur');
+  } finally {
+    if (conn) conn.release();
+  }
+});
+
+// Paramètres : email & password -> retourne utilisateur
+app.get('/getUserLogin/:email/pass/:password', async (req, res) => {
+  const email = req.params.email;
+  const password = req.params.password;
+  let conn;
+  try {
+    conn = await pool.getConnection();
+
+    const [rows] = await conn.query('SELECT * FROM users WHERE email = ? AND password = ?;', [email, password]);
+
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Erreur serveur');
+  } finally {
+    if (conn) conn.release();
+  }
+});
+
+// Paramètres : email -> retourne utilisateur
+app.get('/getUserEmail/:email', async (req, res) => {
+  const email = req.params.email;
+  const password = req.params.password;
+  let conn;
+  try {
+    conn = await pool.getConnection();
+
+    const [rows] = await conn.query('SELECT * FROM users WHERE email = ?;', [email]);
+
     res.json(rows);
   } catch (err) {
     console.error(err);

@@ -10,10 +10,38 @@
 -->
 
 <script setup>
+import ref from 'vue'
+import axios from 'axios';
+
+// Fermeture de la page login
 const emit = defineEmits(['close'])
 
 function handleClose() {
   emit('close')
+}
+
+//Récupérer info du form
+
+  const email = ref("");
+  const password = ref("");
+  const user = ref(null);
+
+async function login() {
+  try {
+    // on fait la requête uniquement quand on clique
+    const { data } = await axios.get("http://localhost:3000/getUserEmail/" + email.value);
+    user.value = data;
+
+    console.log("Fetched user:", user.value);
+
+    //if()
+
+    // Vérification des identifiants
+
+
+  } catch (e) {
+    console.error(e);
+  }
 }
 </script>
 
@@ -25,10 +53,10 @@ function handleClose() {
     </div>
     <form onsubmit="return false">
       <label>Email</label>
-      <input type="text" placeholder="Email" />
+      <input type="text" placeholder="Email" v-model="email" required/>
       <label>Password</label>
-      <input type="password" placeholder="Password" />
-      <input type="submit" value="Login" />
+      <input type="password" placeholder="Password" v-model="password" required/>
+      <input type="submit" value="Login" @click="login"/>
     </form>
   </div>
 </template>
