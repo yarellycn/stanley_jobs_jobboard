@@ -5,6 +5,9 @@ This project is divided into two separate folders:
 - **StanleyJob** – Frontend built with **Vue.js**
 - **Express** – Backend built with **Express.js**
 
+
+<img width="200" alt="stan" src="https://github.com/user-attachments/assets/75877ee1-6516-44ff-89f9-f3bbfcdabd73" />
+
 ---
 
 ## 🧩 Installation
