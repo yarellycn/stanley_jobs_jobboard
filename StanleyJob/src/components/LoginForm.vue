@@ -21,7 +21,7 @@ function handleClose() {
   <div class="login-container">
     <div class="header">
       Connexion
-      <div @click="handleClose">X</div>
+      <div @click="handleClose"></div>
     </div>
     <form onsubmit="return false">
       <label>Email</label>
@@ -61,15 +61,21 @@ function handleClose() {
 }
 
 .header div {
-  width: 25px;
-  height: 25px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background-color: red;
+  background-color:rgb(241, 8, 8);
   border: 3px solid black;
   display: flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
+  transition: 0.1s all;
+}
+
+.header div:hover{
+  transform: scale(0.9);
+  background-color: red;
 }
 
 form {
