@@ -1,5 +1,8 @@
-<script setup></script>
+<script setup>
+</script>
 
 <template>
-  <main>Home</main>
+  <main>
+    Home
+  </main>
 </template>
