@@ -1,3 +1,4 @@
+<!-- eslint-disable no-unused-vars -->
 <!--
   Button to call the Login form.
     <button @click="showLogin = true">Click me to toggle modal</button>
@@ -10,8 +11,9 @@
 -->
 
 <script setup>
-import ref from 'vue'
-import axios from 'axios';
+import { ref } from 'vue';
+import { userAuth } from '@/composables/userAuth'
+
 
 // Fermeture de la page login
 const emit = defineEmits(['close'])
@@ -20,29 +22,22 @@ function handleClose() {
   emit('close')
 }
 
-//Récupérer info du form
+// Form
+const { auth, user, error } = userAuth()
 
-  const email = ref("");
-  const password = ref("");
-  const user = ref(null);
+const email = ref('');
+const password = ref('');
 
 async function login() {
-  try {
-    // on fait la requête uniquement quand on clique
-    const { data } = await axios.get("http://localhost:3000/getUserEmail/" + email.value);
-    user.value = data;
-
-    console.log("Fetched user:", user.value);
-
-    //if()
-
-    // Vérification des identifiants
-
-
-  } catch (e) {
-    console.error(e);
+  const success = await auth(email.value, password.value);
+  console.log(user.value); // now this will log the actual user
+  if (success) {
+    console.log(user.value);
+  } else {
+    console.log('Login failed:', error.value);
   }
 }
+
 </script>
 
 <template>
@@ -63,7 +58,7 @@ async function login() {
 
 <style scoped>
 .login-container {
-  height: 70vh;
+  height: 600px;
   min-height: 400px;
   width: 500px;
   background-color: var(--snow);
