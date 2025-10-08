@@ -1,5 +1,5 @@
 import { ref } from 'vue';
-import {getUserByEmail} from '@/api/loginUser.js'
+import {test} from '@/api/loginUser.js'
 
 export function userAuth() {
   const error = ref(null);
@@ -13,7 +13,7 @@ export function userAuth() {
     error.value = null
 
 try {
-  const data = await getUserByEmail(email)  // data est un tableau
+  const data = await test(1)  // data est un tableau
   user.value = data.value;
   return true;
 } catch (e) {
