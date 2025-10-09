@@ -9,14 +9,15 @@
     const showSignUp = ref(false)
 -->
 
-<script setup>
-import { reactive } from "vue";
-import useVuelidate from "@vuelidate/core";
+<script setup>    //setup: executes before the HTML is displayed.
+import { reactive } from "vue";   //reactive : creates an object whose changes are automatically tracked. Ex: if formData.lastname changes, Vue will update the info on the HTML.
+import useVuelidate from "@vuelidate/core";   //function that validates a form
 import { email, minLength, required } from "@vuelidate/validators";
-const emit = defineEmits(['close'])
+
+const emit = defineEmits(['close'])   //defineEmits: function that declares which events your component can emit to its parent
 
 function handleClose() {
-  emit('close')
+  emit('close')                       //sends the event "close" to the parent
 }
 
 const formData = reactive({
@@ -27,18 +28,22 @@ const formData = reactive({
   confirmPassword: "",
 })
 
+const matchPassword = (value) => {
+  return value === formData.password;
+}
+
 const rules = {
   lastname: { required },
   name: { required },
   email: { required, email },
-  password: { required, minLength: minLength(5) },
-  confirmPassword: { required },
+  password: { required, minLength: minLength(8) },
+  confirmPassword: { required, matchPassword },
 }
 
-const v$ = useVuelidate(rules, formData);
+const isItValid = useVuelidate(rules, formData);
 
 const submitForm = async() => {
-  const result = await v$.value.$validate(); //await bc since the function is asynchronous we want for it to finish validating before continuing w the function
+  const result = await isItValid.value.$validate(); //await bc since the function is asynchronous we want for it to finish validating before continuing w the function
   if (result) {
     alert("Success, form submitted!");
   } else {
@@ -53,20 +58,27 @@ const submitForm = async() => {
       Inscription
       <div @click="handleClose"></div>
     </div>
+
     <!-- <form onsubmit="return false"> -->
       <form @submit.prevent="submitForm">
       <label>Nom :</label>
-      <input id="lastname" type="text" placeholder="Nom" v-model="formData.lastname"/>
+      <input type="text" placeholder="Nom" v-model="formData.lastname"/>
+
       <label>Prénom :</label>
-      <input id="name" type="text" placeholder="Prénom" v-model="formData.name"/>
+      <input type="text" placeholder="Prénom" v-model="formData.name"/>
+      
       <label>Email :</label>
-      <input id="email" type="email" placeholder="Email" v-model="formData.email"/>
+      <input type="email" placeholder="Email" v-model="formData.email"/>
+      
       <label>Mot de passe :</label>
-      <input id="password" type="password" placeholder="Password" v-model="formData.password"/>
+      <input type="password" placeholder="Password" v-model="formData.password"/>
+
       <label>Confirmer votre mot de passe :</label>
-      <input id="confirmPassword" type="password" placeholder="Password" v-model="formData.confirmPassword"/>
+      <input type="password" placeholder="Password" v-model="formData.confirmPassword"/>
+
       <input type="submit" value="S'Inscrire"/>
     </form>
+
   </div>
 </template>
 
