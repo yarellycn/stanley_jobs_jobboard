@@ -3,12 +3,16 @@ const mariadb = require('mariadb');
 const cors = require('cors');
 const bcrypt = require('bcrypt');
 
+require('dotenv').config();
+const http = require('http');
+
+
 const app = express();
 const port = 3000;
 
 
 app.use(cors({
-  origin: 'http://localhost:5173'
+  origin: process.env.CLIENT_URL
 }));
 
 // Pour lire du json
@@ -17,11 +21,11 @@ app.use(express.json())
 // Création du pool de connexions
 // Ici en local
 const pool = mariadb.createPool({
-  host: 'localhost',
-  port: 3307,
-  user: 'root',
-  password: '',
-  database: 'job_board',
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT,
+  user: process.env.DB_USERNAME,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
   connectionLimit: 5 // nombre max de connexions simultanées
 });
 
@@ -35,6 +39,12 @@ pool.getConnection()
     console.error('Erreur de connexion à MariaDB:', err);
   });
 
+app.get('/env', async (req, res) => {
+  console.log(process.env.BASE_URL);
+});
+
+
+// Fontcion qui permet de donner un mdp hashé, pour debug surtout
 app.get('/hash/:password', async (req, res) => {
   const password = req.params.password;
   const salt = 10;
@@ -45,7 +55,7 @@ app.get('/hash/:password', async (req, res) => {
         return;
     }
     res.send(hash);
-});
+  });
 });
 
 
@@ -93,13 +103,6 @@ app.post('/Login', async (req, res) => {
     const [rows] = await conn.query('SELECT * FROM users WHERE email = ?;', [email])
     console.log(rows);
 
-    /* La c'est le test du mdp hashé
-    if(rows.password == password){
-      res.json(rows);
-    } else{
-      res.send(false);
-    }*/
-
     bcrypt.compare(password, rows.password, (err, result) => {
       if (err) {
         console.error('Error comparing passwords:', err);
@@ -107,7 +110,8 @@ app.post('/Login', async (req, res) => {
       }
       if (result) {
           console.log('Passwords match! User authenticated.');
-          res.json(rows);
+          //Ici ajouter le tojen jswt ou jsp quoi
+          res.send(true);
       } else {
           console.log('Passwords do not match! Authentication failed.');
           res.send(false);
