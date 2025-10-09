@@ -29,13 +29,13 @@ const email = ref('');
 const password = ref('');
 
 async function login() {
-  const success = await auth(email.value, password.value);
-  //console.log(user.value);
-  if (success) {
-    console.log("succes");
-  } else {
-    console.log('Login failed:');
+  const login = await auth(email.value, password.value);
+  if(!login){
+    console.log("Wrong email or password");
+  } else{
+    console.log(user.value);
   }
+
 }
 
 </script>

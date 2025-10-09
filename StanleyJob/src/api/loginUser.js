@@ -7,7 +7,6 @@ export async function login(email, password) {
       email: email,
       password: password,
     })
-
     return data.data;
   } catch (error) {
     console.error('Erreur API login:', error)

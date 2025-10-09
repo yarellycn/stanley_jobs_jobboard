@@ -35,6 +35,21 @@ pool.getConnection()
     console.error('Erreur de connexion à MariaDB:', err);
   });
 
+app.get('/hash/:password', async (req, res) => {
+  const password = req.params.password;
+  const salt = 10;
+
+  bcrypt.hash(password, salt, (err, hash) => {
+    if (err) {
+        console.log(err);
+        return;
+    }
+    res.send(hash);
+});
+});
+
+
+
 // Récupère touts les utilisateurs
 app.get('/getUsers', async (req, res) => {
   let conn;
@@ -78,12 +93,28 @@ app.post('/Login', async (req, res) => {
     const [rows] = await conn.query('SELECT * FROM users WHERE email = ?;', [email])
     console.log(rows);
 
-    // La c'est le test du mdp hashé
+    /* La c'est le test du mdp hashé
     if(rows.password == password){
-      console.log(true);
-    }
+      res.json(rows);
+    } else{
+      res.send(false);
+    }*/
+
+    bcrypt.compare(password, rows.password, (err, result) => {
+      if (err) {
+        console.error('Error comparing passwords:', err);
+        return;
+      }
+      if (result) {
+          console.log('Passwords match! User authenticated.');
+          res.json(rows);
+      } else {
+          console.log('Passwords do not match! Authentication failed.');
+          res.send(false);
+      }
+    });
+
     
-    //res.json(rows[0]);
   } catch (err) {
     console.error(err)
     res.status(500).send('Erreur serveur')

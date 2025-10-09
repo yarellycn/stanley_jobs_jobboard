@@ -10,7 +10,6 @@ export function userAuth() {
     try {
       const data = await login(email, password)  // data est un tableau
       user.value = data;
-      //console.log(user.value);
       return true;
     } catch (e) {
       return false;
