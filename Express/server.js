@@ -1,7 +1,7 @@
-// server.js
 const express = require('express');
 const mariadb = require('mariadb');
 const cors = require('cors');
+const bcrypt = require('bcrypt');
 
 const app = express();
 const port = 3000;
@@ -35,7 +35,6 @@ pool.getConnection()
     console.error('Erreur de connexion à MariaDB:', err);
   });
 
-
 // Récupère touts les utilisateurs
 app.get('/getUsers', async (req, res) => {
   let conn;
@@ -51,9 +50,8 @@ app.get('/getUsers', async (req, res) => {
   }
 });
 
-app.post('/login', async (req, res) => {
-  const { id } = req.body
-  console.log(id);
+app.post('/getUserById', async (req, res) => {
+  const id = req.body.id;
   let conn
   try {
     conn = await pool.getConnection()
@@ -67,36 +65,32 @@ app.post('/login', async (req, res) => {
   }
 });
 
-app.post('/login', async (req, res) => {
-  const { email, password } = req.body
+// Fonction qui permet de se connecter.
+app.post('/Login', async (req, res) => {
+  
+  // On récupère les identifiants
+  const email = req.body.email;
+  const password = req.body.password;
 
   let conn
   try {
     conn = await pool.getConnection()
     const [rows] = await conn.query('SELECT * FROM users WHERE email = ?;', [email])
-    res.json(rows);
+    console.log(rows);
 
-    /*
-    if (rows.length === 0) {
-      return res.status(404).json({ success: false, message: 'Utilisateur introuvable' })
+    // La c'est le test du mdp hashé
+    if(rows.password == password){
+      console.log(true);
     }
-
-    const user = rows[0]
-    const isValid = user.password === password
-
-    if (!isValid) {
-      return res.status(401).json({ success: false, message: 'Mot de passe incorrect' })
-    }
-
-    res.json({ success: true, user: { id: user.id, email: user.email } })
-    */
+    
+    //res.json(rows[0]);
   } catch (err) {
     console.error(err)
     res.status(500).send('Erreur serveur')
   } finally {
     if (conn) conn.release()
   }
-})
+});
 
 // Démarrage du serveur Express
 app.listen(port, () => {

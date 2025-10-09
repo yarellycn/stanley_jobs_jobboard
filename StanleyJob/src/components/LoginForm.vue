@@ -23,18 +23,18 @@ function handleClose() {
 }
 
 // Form
-const { auth, user, error } = userAuth()
+const { auth, user } = userAuth()
 
 const email = ref('');
 const password = ref('');
 
 async function login() {
   const success = await auth(email.value, password.value);
-  console.log(user.value); // now this will log the actual user
+  //console.log(user.value);
   if (success) {
-    console.log(user.value);
+    console.log("succes");
   } else {
-    console.log('Login failed:', error.value);
+    console.log('Login failed:');
   }
 }
 
