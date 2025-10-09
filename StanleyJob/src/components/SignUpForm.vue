@@ -10,37 +10,41 @@
 -->
 
 <script setup>
+import { reactive } from "vue";
 import useVuelidate from "@vuelidate/core";
-import { required } from "@vuelidate/validators";
+import { email, minLength, required } from "@vuelidate/validators";
 const emit = defineEmits(['close'])
 
 function handleClose() {
   emit('close')
 }
 
-// const formData = ref({
-//   lastname: "",
-//   name: "",
-//   email: "",
-//   password: "",
-//   confirmPassword: "",
-// })
+const formData = reactive({
+  lastname: "",
+  name: "",
+  email: "",
+  password: "",
+  confirmPassword: "",
+})
 
-// const rules = {
-//   lastname: { required },
-//   name: { required },
-//   email: { required },
-//   password: { required },
-//   confirmPassword: { required },
-// }
+const rules = {
+  lastname: { required },
+  name: { required },
+  email: { required, email },
+  password: { required, minLength: minLength(5) },
+  confirmPassword: { required },
+}
 
-// const v$ = useVuelidate(rules, formData){
+const v$ = useVuelidate(rules, formData);
 
-// }
-
-// const submitForm = async() => {
-//   console.log("Success, form submitted!");
-// }
+const submitForm = async() => {
+  const result = await v$.value.$validate(); //await bc since the function is asynchronous we want for it to finish validating before continuing w the function
+  if (result) {
+    alert("Success, form submitted!");
+  } else {
+    alert("Error, form not submitted!")
+  }
+}
 </script>
 
 <template>
@@ -49,18 +53,19 @@ function handleClose() {
       Inscription
       <div @click="handleClose"></div>
     </div>
-    <form onsubmit="return false">
+    <!-- <form onsubmit="return false"> -->
+      <form @submit.prevent="submitForm">
       <label>Nom :</label>
-      <input id="lastname" type="text" placeholder="Nom"/>
+      <input id="lastname" type="text" placeholder="Nom" v-model="formData.lastname"/>
       <label>Prénom :</label>
-      <input id="name" type="text" placeholder="Prénom"/>
+      <input id="name" type="text" placeholder="Prénom" v-model="formData.name"/>
       <label>Email :</label>
-      <input id="email" type="email" placeholder="Email"/>
+      <input id="email" type="email" placeholder="Email" v-model="formData.email"/>
       <label>Mot de passe :</label>
-      <input id="password" type="password" placeholder="Password"/>
+      <input id="password" type="password" placeholder="Password" v-model="formData.password"/>
       <label>Confirmer votre mot de passe :</label>
-      <input id="passwordconf" type="password" placeholder="Password"/>
-      <input type="submit" value="S'Inscrire" />
+      <input id="confirmPassword" type="password" placeholder="Password" v-model="formData.confirmPassword"/>
+      <input type="submit" value="S'Inscrire"/>
     </form>
   </div>
 </template>
@@ -139,7 +144,7 @@ input[type='submit'] {
   width: 40%;
   background-color: var(--bus-yellow);
   cursor: pointer;
-  margin-bottom: 15px;
+  margin-bottom: 35px;
 }
 
 input[type='submit']:hover {
