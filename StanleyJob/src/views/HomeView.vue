@@ -15,8 +15,14 @@
 
         <img src="../assets/Stanley_shrug_render.png" alt="Stanley" class="imgStanley">
       </div>
+      <nav class="navbox">
+        <ul>
+          <li><a href="#">List of jobs</a></li>
+          <li><a href="#">List of compagnies</a></li>
+          <li><a href="#">Account</a></li>
+        </ul>
+      </nav>
 
-      <div class="line1"></div>
       
       <!-- a remplacer par les info de la DB -->
       <div class="listGroup">
