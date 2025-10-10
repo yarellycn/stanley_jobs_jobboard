@@ -36,14 +36,15 @@ body {
 
 .title {
   text-align: center;
+  color: #fff;
+  text-shadow: 2px 0 0 #000, 2px 2px 0 #000, 0 2px 0 #000, -2px 2px 0 #000, -2px 0 0 #000, -2px -2px 0 #000, 0 -2px 0 #000, 2px -2px 0 #000;
 }
-
 .subTitle {
-  font-size: 2rem;
+  font-size: 3rem;
 }
 
 .stanleyTitle {
-  font-size: 4rem;
+  font-size: 6rem;
   margin: 0.5rem 0;
 }
 
@@ -339,7 +340,7 @@ body {
     order: 2;
     width: 400px;
     height: auto;
-    margin-bottom: -2em;
+    margin-bottom: -4em;
   }
 
   .inputSearch {
