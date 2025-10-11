@@ -12,7 +12,7 @@ export function userAuth() {
       user.value = data;
       return true;
     } catch (e) {
-      return false;
+      return {type:"Error", message: "Error:", e};
     }
 
   }

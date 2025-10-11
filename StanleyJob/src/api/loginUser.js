@@ -3,11 +3,12 @@ import axios from 'axios'
 // Fonction pour se connecter
 export async function login(email, password) {
   try {
-    const data = await axios.post('http://localhost:3000/login', {
+    const result = await axios.post('http://localhost:3000/login', {
       email: email,
       password: password,
-    })
-    return data.data;
+    }, {withCredentials: true})
+    console.log(result.data);
+    return result.data;
   } catch (error) {
     console.error('Erreur API login:', error)
     throw error

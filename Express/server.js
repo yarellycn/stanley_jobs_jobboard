@@ -8,7 +8,8 @@ const port = 3000;
 
 
 app.use(cors({
-  origin: 'http://localhost:5173'
+  origin: 'http://localhost:5173',
+  credentials: true
 }));
 
 // Pour lire du json
@@ -34,6 +35,12 @@ pool.getConnection()
   .catch(err => {
     console.error('Erreur de connexion à MariaDB:', err);
   });
+
+
+app.get('/', async (req,res) =>{
+res.send("Santley's Job - Express Js server.")
+});
+
 
 app.get('/hash/:password', async (req, res) => {
   const password = req.params.password;
@@ -80,46 +87,57 @@ app.post('/getUserById', async (req, res) => {
   }
 });
 
-// Fonction qui permet de se connecter.
+// Login
 app.post('/Login', async (req, res) => {
-  
-  // On récupère les identifiants
-  const email = req.body.email;
-  const password = req.body.password;
-
-  let conn
+  const { email, password } = req.body;
+  console.log(password);
+  let conn;
   try {
-    conn = await pool.getConnection()
-    const [rows] = await conn.query('SELECT * FROM users WHERE email = ?;', [email])
-    console.log(rows);
+    conn = await pool.getConnection();
 
-    /* La c'est le test du mdp hashé
-    if(rows.password == password){
-      res.json(rows);
-    } else{
-      res.send(false);
-    }*/
+    // Retrieve user by email
+    const [rows] = await conn.query('SELECT * FROM users WHERE email = ?;', [email]);
 
-    bcrypt.compare(password, rows.password, (err, result) => {
-      if (err) {
-        console.error('Error comparing passwords:', err);
-        return;
-      }
-      if (result) {
-          console.log('Passwords match! User authenticated.');
-          res.json(rows);
-      } else {
-          console.log('Passwords do not match! Authentication failed.');
-          res.send(false);
-      }
+    if (rows.length === 0) {
+      console.log('User not found');
+      res.json({type:"Error", message: "User not found."});
+    }
+
+    const user = rows;
+
+    // Compare hashed password
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+    if (!isPasswordValid) {
+      console.log('Passwords do not match! Authentication failed.');
+      res.json({type:"Error", message: "Wront password."});
+    }
+
+    console.log('Passwords match! User authenticated.');
+
+    // Set user info cookie
+    const userInfo = {
+      email: user.email,
+      first_name: user.first_name,
+      last_name: user.last_name
+    };
+
+    res.cookie('user', JSON.stringify(userInfo), {
+      httpOnly: false,
+      secure: true,
+      sameSite: 'Strict',
+      maxAge: 24 * 60 * 60 * 1000
     });
 
-    
+    console.log(userInfo);
+
+    //Conexion success
+    res.json({type:"Connected", message: "Succesfully connected."});
+
   } catch (err) {
-    console.error(err)
-    res.status(500).send('Erreur serveur')
+    console.error('Server error:', err);
+    res.json({type:"Error", message: "Server error."});
   } finally {
-    if (conn) conn.release()
+    if (conn) conn.release();
   }
 });
 

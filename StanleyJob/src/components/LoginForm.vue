@@ -13,6 +13,13 @@
 <script setup>
 import { ref } from 'vue';
 import { userAuth } from '@/composables/userAuth'
+import VueCookies from 'vue-cookies'
+
+function getCookie(name) {
+  const value = `; ${document.cookie}`;
+  const parts = value.split(`; ${name}=`);
+  if (parts.length === 2) return parts.pop().split(';').shift();
+}
 
 
 // Fermeture de la page login
@@ -30,12 +37,13 @@ const password = ref('');
 
 async function login() {
   const login = await auth(email.value, password.value);
-  if(!login){
-    console.log("Wrong email or password");
-  } else{
-    console.log(user.value);
-  }
+}
 
+function showCookies(){
+  console.log(document.cookie);
+  const userCookie = getCookie('user');
+  const userInfo = userCookie ? JSON.parse(decodeURIComponent(userCookie)) : null;
+  console.log(userInfo);
 }
 
 </script>
@@ -54,6 +62,7 @@ async function login() {
       <input type="submit" value="Login" @click="login"/>
     </form>
   </div>
+  <button @click="showCookies()">cookie</button>
 </template>
 
 <style scoped>
