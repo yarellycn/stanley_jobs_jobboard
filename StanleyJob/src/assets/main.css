@@ -1,7 +1,6 @@
 @import './base.css';
 
-/* ========== CSS listOfJob Page ========== */
-
+/* ========== HOMEPAGE STYLES ========== */
 * {
   margin: 0;
   padding: 0;
@@ -12,10 +11,11 @@
 }
 
 body {
-  background-color: #6d1ee5;
-  overflow-x: hidden;
+  overflow: hidden;
+  background-color: var(--bgColor);
 }
 
+/* Fake Button */
 .fakebtn1 {
   width: 30px;
   height: 30px;
@@ -25,7 +25,6 @@ body {
 }
 
 /* ========== TOP SECTION ========== */
-
 .firstSection {
   margin-top: 1rem;
   display: flex;
@@ -36,23 +35,24 @@ body {
 
 .title {
   text-align: center;
-  color: #fff;
-  text-shadow: 2px 0 0 #000, 2px 2px 0 #000, 0 2px 0 #000, -2px 2px 0 #000, -2px 0 0 #000, -2px -2px 0 #000, 0 -2px 0 #000, 2px -2px 0 #000;
+  color: var(--snow);
+  text-shadow: 2px 0 0 #000, 2px 2px 0 #000, 0 2px 0 #000,
+               -2px 2px 0 #000, -2px -2px 0 #000,
+               0 -2px 0 #000, 2px -2px 0 #000;
 }
-.subTitle {
+
+.subTitle { 
   font-size: 3rem;
-}
+ }
+.stanleyTitle { 
+  font-size: 6rem; margin: 0.5rem 0;
+ }
 
-.stanleyTitle {
-  font-size: 6rem;
-  margin: 0.5rem 0;
-}
-
+/* Search Section */
 .searchDiv {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-bottom: 2rem;
   width: 100%;
 }
 
@@ -63,7 +63,9 @@ body {
   text-align: center;
   box-shadow: -5px 5px 0px 1px #000;
   border: 4px solid #000;
-  padding: 0.5rem;
+  padding: 1.3rem;
+  transition: all 0.2s ease;
+  border-radius: 0.3em;
 }
 
 .inputSearch:focus {
@@ -72,49 +74,44 @@ body {
   transform: translate(-5px, 5px);
 }
 
-
 /* ============== NAVBAR =============== */
-
 .navbox {
   width: 60%;
   height: 3em;
   display: flex;
   justify-content: center;
-  background-color: #d9d9d9;
+  background-color: var(--grey);
   box-shadow: -5px 5px 0px 1px #000;
   border: 4px solid #000;
+  border-radius: 0.5em;
 }
 
 .navbox ul {
   width: 100%;
   display: flex;
-  flex-direction: row;
-  text-align: center;
 }
 
 .navbox li {
-  width: 100%;
-  height: 100%;
+  flex: 1;
   border: solid 2px #000;
+  transition: all 0.3s;
 }
 
 .navbox a {
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #000;
   width: 100%;
   height: 100%;
-  color: #000;
-  text-decoration: none;
 }
 
-.navbox a:hover {
-  transform: translate(-2px, 2px);
+.navbox li:hover {
+  box-shadow: 2px 2px 0px var(#000);
+  transform: translate(-2px, -2px);
 }
 
-
-/* ========== TITLE JOB LIST ========== */
-
+/* ========== JOB LIST SECTION ========== */
 .containerTitle {
   display: flex;
   justify-content: center;
@@ -123,61 +120,78 @@ body {
 
 .titleList {
   font-size: 3em;
-  color: #fff;
+  color: var(--snow);
 }
 
-/* ========== JOB LIST ========== */
+/* Scrollable List Container */
+.listGroup {
+  background-color: var(--grey);
+  display: flex;
+  flex-direction: column;
+  border: 7px solid #000;
+  width: 80%;
+  max-height: 32em;
+  margin: 2em;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  box-shadow: -8px 8px 0px 1px #000;
+  scroll-behavior: smooth;
+  border-radius: 0.5em;
+}
 
-/* SCROLLBAR HIDDEN */
 .listGroup::-webkit-scrollbar {
   display: none;
 }
 
-.listGroup {
-  background-color: #d9d9d9;
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 2%;
-  border: 7px solid #000;
-  gap: 2em;
-  width: 80%;
-  height: 40em;
-  margin: 4em 0;
-  overflow-y: scroll;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  box-shadow: -8px 8px 0px 1px #000;
-}
-
+/* Header (sticky) */
 .topListGroup {
-  padding: 0 3%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #0211B0;
+  background-color: var(--topDiv);
   border-bottom: 7px solid #000;
   width: 100%;
-  height: 4em;
+  height: auto;
   position: sticky;
   top: 0;
+  padding: 0.8em 1em;
   z-index: 10;
+  flex-wrap: nowrap;
 }
 
+/* Group for inputs (always row) */
+.topListGroup .searchInputs {
+  display: flex;
+  gap: 0.5em;
+  width: 100%;
+}
+
+.topListGroup .searchInputs .inputSearch {
+  min-width: 0;
+  height: 35px;
+  font-size: 1rem;
+}
+
+.topListGroup h1 {
+  font-size: 1.2em;
+  white-space: nowrap;
+  text-align: right;
+  color: white;
+}
+
+/* Job list items */
 .listBox {
+  background-color: var(--snow);
   font-size: 1.3em;
   width: 80%;
   display: flex;
   justify-content: space-between;
-  align-self: center;
   align-items: center;
-  height: 80px;
-  background-color: #fff;
+  align-self: center;
   border: 7px solid #000;
   box-shadow: -5px 5px 0px 1px #000;
   flex-shrink: 0;
-  transition: transform 0.15s ease;
 }
 
 .listBox:hover {
@@ -190,177 +204,197 @@ body {
 
 /* ========== RESPONSIVE ========== */
 
-/* ----------- Mobile petit (jusqu’à 575px) ----------- */
+/* ----------- Petits mobiles ----------- */
 @media (max-width: 575px) {
-  .searchDiv {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.5rem;
-  }
+  body { overflow: auto; }
 
-  .stanleyTitle {
+  .stanleyTitle { 
+    font-size: 5rem;
+   }
+  .subTitle { 
     font-size: 3rem;
+   }
+
+   .searchInputs{
+    margin: 3% 3%;
+   }
+
+  .inputSearch {
+    width: 90%;
+    height: 45px;
+    font-size: 1.2rem;
   }
 
-  .subTitle {
-    font-size: 1.8rem;
+  .topListGroup {
+    flex-direction: row;
+    gap: 0.4em;
+    padding: 0.6em;
+  }
+
+  .topListGroup .searchInputs {
+    width: 65%;
+    gap: 0.4em;
   }
 
   .topListGroup h1 {
-    margin-left: 0.5em;
     font-size: 1.5em;
   }
 
   .listGroup {
-    padding-bottom: 5%;
-  }
-
-  .imgStanley {
     width: 90%;
-    max-width: 250px;
-    height: auto;
-    order: 2;
-    margin-bottom: -2em;
-  }
-
-  .inputSearch {
-    width: 18em;
-    height: 50px;
-    font-size: 1em;
-    box-shadow: -12px 12px 0px 1px #000;
-    margin-bottom: 1.5rem;
-  }
-
-  .line1 {
-    margin-top: 0;
+    max-height: 28em;
+    margin: 1.5em auto;
   }
 
   .listBox {
-    width: 80%;
+    width: 90%;
     height: 90px;
-  }
-
-  .listBox p {
-    font-size: 1em;
+    font-size: 1.5em;
   }
 
   .fakebtn1 {
     width: 23px;
     height: 23px;
-    border-radius: 50%;
-    border: 5px solid #000;
-    background-color: red;
   }
 
-  .navbox a{
-    font-size: 0.9em;
+  .navbox{
+    width: 90%;
+  }
+
+  .navbox a {
+    font-size: 1.6em;
   }
 }
 
-/* ----------- Mobile moyen (576px à 767px) ----------- */
-@media (min-width: 576px) and (max-width: 767px) {
-  .imgStanley {
-    width: 80%;
-    max-width: 300px;
-    height: auto;
-    order: 2;
-    margin-bottom: -4em;
-  }
+@media (min-width: 576px) and (max-width: 767px){
+
+  .stanleyTitle { 
+    font-size: 5rem;
+   }
+  .subTitle { 
+    font-size: 3rem;
+   }
 
   .inputSearch {
-    width: 17em;
-    height: 55px;
-    font-size: 1.3rem;
-    box-shadow: -12px 12px 0px 1px #000;
-    margin-bottom: 1.5rem;
+    width: 70%;
+    height: 45px;
+    font-size: 1.2rem;
   }
 
-  .listBox {
-    font-size: 1.4em;
-    width: 80%;
-    height: 70px;
+  .topListGroup h1{
+    font-size: 2em;
+  }
+
+  .searchInputs{
+    margin: 3% 2%;
+   }
+
+     .navbox{
+    width: 70%;
+  }
+
+  .navbox a {
+    font-size: 1.6em;
   }
 }
 
-/* ----------- Tablettes (768px à 1023px) ----------- */
+/* ----------- Tablettes ----------- */
 @media (min-width: 768px) and (max-width: 1023px) {
+  body { overflow: auto; }
+
   .searchDiv {
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    gap: 1.5rem;
   }
 
   .imgStanley {
-    width: 80%;
+    width: 70%;
     max-width: 400px;
-    height: auto;
-    order: 2;
     margin-bottom: -3em;
   }
 
   .inputSearch {
-    width: 18em;
-    height: 55px;
-    font-size: 1.4rem;
-    box-shadow: -12px 12px 0px 1px #000;
-    margin-bottom: 1.5rem;
-    order: 3;
+    width: 60%;
+    height: 100%;
+    font-size: 1.2rem;
+  }
+
+  .listGroup {
+    width: 90%;
+    max-height: 32em;
   }
 
   .listBox {
-    font-size: 1.7em;
-    width: 90%;
-    height: 100px;
+    width: 85%;
+    height: 90px;
   }
 
-  .navbox a{
-    font-size: 1em;
+  .topListGroup h1{
+    font-size: 2em;
   }
+
+   .navbox{
+    width: 80%;
+   }
+
+   .navbox a{
+    font-size: 1.6em;
+   }
+
+  .searchInputs{
+    margin: 2% 3%;
+   }
+  
+  .listGroup p{
+    font-size: 1.5em;
+   }
+
+  .subTitle { font-size: 3rem; }
+  .stanleyTitle { font-size: 5rem; }
 }
 
-/* ----------- Ordinateurs (à partir de 1024px) ----------- */
+/* ----------- Ordinateurs ----------- */
 @media (min-width: 1024px) {
   .searchDiv {
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap: 3rem;
-  }
-
-  .title {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
   }
 
   .imgStanley {
-    order: 2;
-    width: 400px;
+    width: 350px;
     height: auto;
-    margin-bottom: -4em;
+    margin-bottom: -3em;
   }
 
   .inputSearch {
     width: 20em;
-    height: 55px;
     font-size: 1.4rem;
-    margin-top: 1.5rem;
   }
 
-  .line1 {
-    margin-top: 0;
+  .listGroup {
+    width: 80%;
+    max-height: 34em;
   }
 
   .listBox {
-    font-size: 1.7em;
     width: 90%;
     height: 100px;
   }
 
-  .navbox a{
-    font-size: 1.3em;
+  .navbox a {
+    font-size: 1.6em;
   }
+
+    .searchInputs{
+    margin: 1% 1%;
+   }
+
+   .topListGroup h1{
+    font-size: 2em;
+   }
+   
+   .listGroup p{
+    font-size: 1.5em;
+   }
 }

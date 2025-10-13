@@ -15,11 +15,11 @@ app.use(cors({
 // Ici en local
 const pool = mariadb.createPool({
   host: 'localhost',
-  port: 3307,
-  user: 'root',
-  password: '',
+  user: 'node',
+  password: '1234',
   database: 'job_board',
-  connectionLimit: 5 // nombre max de connexions simultanées
+  connectionLimit: 5, // nombre max de connexions simultanées
+  port: 3306
 });
 
 // Test de la connexion au démarrage du serveur
@@ -62,6 +62,8 @@ app.get('/advertisements', async (req, res) => {
     if (conn) conn.release();
   }
 });
+
+
 
 // Démarrage du serveur Express
 app.listen(port, () => {

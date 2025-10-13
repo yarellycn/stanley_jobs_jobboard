@@ -7,8 +7,10 @@
 :root {
   --cornsilk: #f9f5dc;
   --snow: #f5eeee;
-  --platinium: #d9d9d9;
-  --bus-yellow: #ffda34;
+  --grey: #d9d9d9;
+  --bgColor: #6d1ee5;
+  --redBtn: #ffda34;
+  --topDiv: #0211B0;
 }
 
 body {
