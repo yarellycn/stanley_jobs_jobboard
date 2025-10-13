@@ -18,7 +18,7 @@ export async function login(email, password) {
 // Fonction pour se déconnecter
 export async function logout() {
   try {
-    const result = await axios.get('http://localhost:3000/logout')
+    const result = await axios.get('http://localhost:3000/logout', {withCredentials: true})
     return result.data;
   } catch (error) {
     console.error('Erreur API login:', error)
