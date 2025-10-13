@@ -29,7 +29,6 @@ coverage
 
 *.tsbuildinfo
 
-# dotEnv
 Express/node_modules
 Express/.env
 
