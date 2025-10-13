@@ -2,10 +2,10 @@
 const express = require('express');
 const mariadb = require('mariadb');
 const cors = require('cors');
+const bcrypt = require("bcrypt");
 
 const app = express();
 const port = 3000;
-
 
 app.use(cors({
   origin: 'http://localhost:5173'
@@ -53,10 +53,13 @@ app.get('/users', async (req, res) => {
 app.post('/signup', async (req, res) => {
   const {first_name, last_name, email, password, birthdate} = req.body;
   const role = 0;
+  const saltRounds = 10;    //How many times the hashing will be executed
+  const hashedPassword = await bcrypt.hash(password, saltRounds)
+
   let conn
   try {
     conn = await pool.getConnection()
-    const result = await conn.query(`INSERT INTO users (first_name, last_name, email, password, birthdate, role) VALUES (?, ?, ?, ?, ?, ?);`,[first_name, last_name, email, password, birthdate, role])
+    const result = await conn.query(`INSERT INTO users (first_name, last_name, email, password, birthdate, role) VALUES (?, ?, ?, ?, ?, ?);`,[first_name, last_name, email, hashedPassword, birthdate, role])
   //res.json(result);
   } catch (err) {
     console.error(err)
