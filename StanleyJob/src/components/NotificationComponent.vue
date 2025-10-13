@@ -1,6 +1,13 @@
 <!-- eslint-disable no-unused-vars -->
 <script setup>
+import { useNotifications } from "@/composables/useNotifications"
+
+  const { remove } = useNotifications();
+
   const props = defineProps({
+      id: {
+          type: Number
+      },
       title: {
           type: String,
           default: "Notification"
@@ -11,7 +18,7 @@
   });
 
   function closeNotif(){
-
+    remove(props.id);
   }
 
 </script>

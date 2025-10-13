@@ -1,4 +1,3 @@
-<!-- src/components/NotificationsContainer.vue -->
 <script setup>
 import { useNotifications } from "@/composables/useNotifications"
 import Notification from "@/components/NotificationComponent.vue"
@@ -12,6 +11,7 @@ const { state } = useNotifications()
       <Notification
         v-for="n in state.list"
         :key="n.id"
+        :id = "n.id"
         :title="n.title"
         :message="n.message"
       />
@@ -29,7 +29,6 @@ const { state } = useNotifications()
   flex-direction: column-reverse;
 }
 
-/* animation d'apparition/disparition */
 .fade-enter-active, .fade-leave-active {
   transition: all 0.3s ease;
 }
