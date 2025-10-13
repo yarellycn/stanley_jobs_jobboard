@@ -13,6 +13,15 @@
   --topDiv: #0211B0;
 }
 
-body {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  user-select: none;
   font-family: LeagueGothic;
+}
+
+body {
+  min-height: 100vh;
 }

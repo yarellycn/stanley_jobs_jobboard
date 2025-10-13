@@ -11,6 +11,8 @@ app.use(cors({
   origin: 'http://localhost:5173'
 }));
 
+app.use(express.json())
+
 // Création du pool de connexions
 // Ici en local
 const pool = mariadb.createPool({
@@ -45,6 +47,22 @@ app.get('/users', async (req, res) => {
     res.status(500).send('Erreur serveur');
   } finally {
     if (conn) conn.release();
+  }
+});
+
+app.post('/signup', async (req, res) => {
+  const {first_name, last_name, email, password, birthdate} = req.body;
+  const role = 0;
+  let conn
+  try {
+    conn = await pool.getConnection()
+    const result = await conn.query(`INSERT INTO users (first_name, last_name, email, password, birthdate, role) VALUES (?, ?, ?, ?, ?, ?);`,[first_name, last_name, email, password, birthdate, role])
+  //res.json(result);
+  } catch (err) {
+    console.error(err)
+    res.status(500).send('Erreur serveur')
+  } finally {
+    if (conn) conn.release()
   }
 });
 
