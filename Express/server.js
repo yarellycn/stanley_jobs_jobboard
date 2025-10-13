@@ -109,11 +109,9 @@ app.post('/Login', async (req, res) => {
     const isPasswordValid = await bcrypt.compare(password, user.password);
     if (!isPasswordValid) {
       console.log('Passwords do not match! Authentication failed.');
-      res.json({type:"Error", message: "Wront password."});
+      res.json({type:"Error", message: "Wrong password."});
+      res.end()
     }
-
-    console.log('Passwords match! User authenticated.');
-
     // Set user info cookie
     const userInfo = {
       email: user.email,
@@ -127,18 +125,35 @@ app.post('/Login', async (req, res) => {
       sameSite: 'Strict',
       maxAge: 24 * 60 * 60 * 1000
     });
+    
+    // Set logged info cookie
+    const loggedInfo = {
+      logged: true
+    };
 
-    console.log(userInfo);
+    res.cookie('logged', JSON.stringify(loggedInfo), {
+      httpOnly: false,
+      secure: true,
+      sameSite: 'Strict',
+      maxAge: 24 * 60 * 60 * 1000
+    });
 
     //Conexion success
     res.json({type:"Connected", message: "Succesfully connected."});
-
+    res.end()
   } catch (err) {
     console.error('Server error:', err);
     res.json({type:"Error", message: "Server error."});
+    res.end()
   } finally {
     if (conn) conn.release();
   }
+});
+
+app.get('/logout', async(req, res)=> {
+  res.clearCookie("user");
+  res.json({type:"Deconnected", message: "Succesfully deconnected."});
+  res.end()
 });
 
 // Démarrage du serveur Express

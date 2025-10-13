@@ -1,0 +1,35 @@
+export function cookies(){
+
+  function jsonParse(json){
+    return json ? JSON.parse(decodeURIComponent(json)) : null;
+  }
+
+  function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+  };
+
+  // Permet de savoir si l'utilisatur est connecté
+  function isLogged(){
+    if(getCookie("user")){
+      return true;
+    } else{
+      return false;
+    }
+  }
+
+  // Récupère les informations de l'utilisateur connecté
+  function getUserData(item){
+    if(isLogged()){
+      const userCookie = getCookie("user");
+      const userInfo = jsonParse(userCookie);
+      return userInfo[item];
+    } else {
+      return false;
+    }
+  }
+   return { getUserData, isLogged };
+}
+
+

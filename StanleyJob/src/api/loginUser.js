@@ -7,7 +7,6 @@ export async function login(email, password) {
       email: email,
       password: password,
     }, {withCredentials: true})
-    console.log(result.data);
     return result.data;
   } catch (error) {
     console.error('Erreur API login:', error)
@@ -15,14 +14,14 @@ export async function login(email, password) {
   }
 }
 
-export async function test(id) {
+
+// Fonction pour se déconnecter
+export async function logout() {
   try {
-    const data = await axios.post('http://localhost:3000/login', {
-      id: id,
-    })
-    return data.data
+    const result = await axios.get('http://localhost:3000/logout')
+    return result.data;
   } catch (error) {
-    console.error(error)
+    console.error('Erreur API login:', error)
     throw error
   }
 }

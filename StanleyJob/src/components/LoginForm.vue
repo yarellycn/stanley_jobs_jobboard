@@ -15,13 +15,6 @@ import { ref } from 'vue';
 import { userAuth } from '@/composables/userAuth'
 import VueCookies from 'vue-cookies'
 
-function getCookie(name) {
-  const value = `; ${document.cookie}`;
-  const parts = value.split(`; ${name}=`);
-  if (parts.length === 2) return parts.pop().split(';').shift();
-}
-
-
 // Fermeture de la page login
 const emit = defineEmits(['close'])
 
@@ -38,34 +31,37 @@ const password = ref('');
 async function login() {
   const login = await auth(email.value, password.value);
 }
-
-function showCookies(){
-  console.log(document.cookie);
-  const userCookie = getCookie('user');
-  const userInfo = userCookie ? JSON.parse(decodeURIComponent(userCookie)) : null;
-  console.log(userInfo);
-}
-
 </script>
 
 <template>
-  <div class="login-container">
-    <div class="header">
-      Connexion
-      <div @click="handleClose"></div>
+  <div class="popup-container">
+    <div class="login-container">
+      <div class="header">
+        CONNECTION
+        <div @click="handleClose"></div>
+      </div>
+      <form onsubmit="return false">
+        <label>Email</label>
+        <input type="text" placeholder="Email" v-model="email" required/>
+        <label>Password</label>
+        <input type="password" placeholder="Password" v-model="password" required/>
+        <input type="submit" value="Login" @click="login"/>
+      </form>
     </div>
-    <form onsubmit="return false">
-      <label>Email</label>
-      <input type="text" placeholder="Email" v-model="email" required/>
-      <label>Password</label>
-      <input type="password" placeholder="Password" v-model="password" required/>
-      <input type="submit" value="Login" @click="login"/>
-    </form>
   </div>
-  <button @click="showCookies()">cookie</button>
 </template>
 
 <style scoped>
+.popup-container{
+  position: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+}
+
 .login-container {
   height: 600px;
   min-height: 400px;
@@ -77,15 +73,18 @@ function showCookies(){
   display: flex;
   flex-direction: column;
   align-items: center;
+  animation: popupIn 0.3s ease forwards;
 }
 
 .header {
-  background-color: var(--platinium);
+  background-color: blue;
   height: 10%;
   width: 100%;
   padding-left: 10px;
   padding-right: 10px;
 
+  font-size: 1.5em;
+  color:white;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -153,5 +152,21 @@ input[type='submit']:active {
 
 label {
   width: 100%;
+}
+
+
+@keyframes popupIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) translateY(20px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05) translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 </style>
