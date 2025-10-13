@@ -60,7 +60,6 @@ app.get('/hash/:password', async (req, res) => {
 });
 
 
-
 // Récupère touts les utilisateurs
 app.get('/getUsers', async (req, res) => {
   let conn;
@@ -111,41 +110,63 @@ app.get('/advertisements', async (req, res) => {
   }
 });
 
-// Fonction qui permet de se connecter.
+
+// Login
 app.post('/Login', async (req, res) => {
-  
-  // On récupère les identifiants
-  const email = req.body.email;
-  const password = req.body.password;
-
-  let conn
+  const { email, password } = req.body;
+  console.log("Login attempt with password:", password)
+  let conn;
   try {
-    conn = await pool.getConnection()
-    const [rows] = await conn.query('SELECT * FROM users WHERE email = ?;', [email])
-    console.log(rows);
+    conn = await pool.getConnection();
 
-    bcrypt.compare(password, rows.password, (err, result) => {
-      if (err) {
-        console.error('Error comparing passwords:', err);
-        return;
-      }
-      if (result) {
-          console.log('Passwords match! User authenticated.');
-          //Ici ajouter le tojen jswt ou jsp quoi
-          res.send(true);
-      } else {
-          console.log('Passwords do not match! Authentication failed.');
-          res.send(false);
-      }
+    // Retrieve user by email
+    const [rows] = await conn.query('SELECT * FROM users WHERE email = ?;', [email]);
+
+    if (rows.length === 0) {
+      console.log('User not found');
+      res.json({type:"Error", message: "User not found."});
+    }
+
+    const user = rows;
+
+    // Compare hashed password
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+    if (!isPasswordValid) {
+      console.log('Passwords do not match! Authentication failed.');
+      res.json({type:"Error", message: "Wrong password."});
+      res.end()
+    }
+    
+    // Set user info cookie
+    const userInfo = {
+      email: user.email,
+      first_name: user.first_name,
+      last_name: user.last_name
+    };
+
+    res.cookie('user', JSON.stringify(userInfo), {
+      httpOnly: false,
+      secure: true,
+      sameSite: 'Strict',
+      maxAge: 7 * 24 * 60 * 60 * 1000
     });
 
-    
+    //Conexion success
+    res.json({type:"Connected", message: "Succesfully connected."});
+    res.end()
   } catch (err) {
-    console.error(err)
-    res.status(500).send('Erreur serveur')
+    console.error('Server error:', err);
+    res.json({type:"Error", message: "Server error."});
+    res.end()
   } finally {
-    if (conn) conn.release()
+    if (conn) conn.release();
   }
+});
+
+app.get('/logout', async(req, res)=> {
+  res.clearCookie("user");
+  res.json({type:"Deconnected", message: "Succesfully deconnected."});
+  res.end()
 });
 
 

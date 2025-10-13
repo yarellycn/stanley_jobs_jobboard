@@ -1,5 +1,7 @@
 import { ref } from 'vue';
 import {login, logout} from '@/api/loginUser.js'
+import { useNotifications } from '@/composables/useNotifications.js'
+const { add } = useNotifications()
 
 export function userAuth() {
 
@@ -8,10 +10,9 @@ export function userAuth() {
   async function auth(email, password) {
     try {
       const data = await login(email, password)  // data est un tableau
-      user.value = data;
-      return true;
+      add(data);
     } catch (e) {
-      return {type:"Error", message: "Error:", e};
+      add({title:"Error", message: "Error:", e});
     }
 
   }
@@ -19,10 +20,9 @@ export function userAuth() {
   async function userLogout() {
     try {
       const data = await logout()  // data est un tableau
-      user.value = data;
-      return true;
+      add(data);
     } catch (e) {
-      return {type:"Error", message: "Error:", e};
+      add({title:"Error", message: "Error:", e});
     }
 
   }

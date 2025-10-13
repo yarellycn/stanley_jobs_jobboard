@@ -1,8 +1,25 @@
 {
-  "hash": "3f95cf17",
+  "hash": "8d521b8f",
   "configHash": "e5979225",
-  "lockfileHash": "50fab5d6",
-  "browserHash": "81f7fe4f",
-  "optimized": {},
-  "chunks": {}
+  "lockfileHash": "3660bcf6",
+  "browserHash": "362fe330",
+  "optimized": {
+    "vue": {
+      "src": "../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
+      "file": "vue.js",
+      "fileHash": "7605423c",
+      "needsInterop": false
+    },
+    "vue-router": {
+      "src": "../../node_modules/vue-router/dist/vue-router.mjs",
+      "file": "vue-router.js",
+      "fileHash": "cfe6413a",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-CEBIFPJU": {
+      "file": "chunk-CEBIFPJU.js"
+    }
+  }
 }
