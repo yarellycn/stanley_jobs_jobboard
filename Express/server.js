@@ -6,7 +6,6 @@ const bcrypt = require('bcrypt');
 require('dotenv').config();
 const http = require('http');
 
-
 const app = express();
 const port = 3000;
 
@@ -44,7 +43,6 @@ app.get('/env', async (req, res) => {
   console.log(process.env.BASE_URL);
 });
 
-
 // Fontcion qui permet de donner un mdp hashé, pour debug surtout
 app.get('/hash/:password', async (req, res) => {
   const password = req.params.password;
@@ -58,7 +56,6 @@ app.get('/hash/:password', async (req, res) => {
     res.send(hash);
   });
 });
-
 
 // Récupère touts les utilisateurs
 app.get('/getUsers', async (req, res) => {
@@ -86,7 +83,7 @@ app.post('/signup', async (req, res) => {
   try {
     conn = await pool.getConnection()
     const result = await conn.query(`INSERT INTO users (first_name, last_name, email, password, birthdate, role) VALUES (?, ?, ?, ?, ?, ?);`,[first_name, last_name, email, hashedPassword, birthdate, role])
-  //res.json(result);
+    res.json(result);
   } catch (err) {
     console.error(err)
     res.status(500).send('Erreur serveur')
@@ -94,6 +91,22 @@ app.post('/signup', async (req, res) => {
     if (conn) conn.release()
   }
 });
+
+app.put('/user', async (req, res) => {
+  const {id, first_name, last_name, email, birthdate} = req.body;
+
+  let conn
+  try {
+    conn = await pool.getConnection()
+    const result = await conn.query(`UPDATE users SET first_name = ?, last_name = ?, email = ?, birthdate WHERE id = ?;`,[first_name, last_name, email, birthdate, id])
+    res.json(result);
+  } catch (err) {
+    console.error(err)
+    res.status(500).send('Erreur serveur')
+  } finally {
+    if (conn) conn.release()
+  }
+})
 
 // Récupère toutes les annonces
 app.get('/advertisements', async (req, res) => {
@@ -163,7 +176,44 @@ app.post('/Login', async (req, res) => {
     res.json({title:"Error", message: "Server error."});
     res.end()
   } finally {
-    if (conn) conn.release();
+    if (conn) conn.release()
+  }
+});
+
+// Fonction qui permet de se connecter.
+app.post('/login', async (req, res) => {
+  
+  // On récupère les identifiants
+  const email = req.body.email;
+  const password = req.body.password;
+
+  let conn
+  try {
+    conn = await pool.getConnection()
+    const [row] = await conn.query('SELECT * FROM users WHERE email = ?;', [email])
+    console.log(row);
+
+    bcrypt.compare(password, row.password, (err, result) => {
+      if (err) {
+        console.error('Error comparing passwords:', err);
+        return;
+      }
+      if (result) {
+          console.log('Passwords match! User authenticated.');
+          //Ici ajouter le tojen jswt ou jsp quoi
+          res.send(true);
+      } else {
+          console.log('Passwords do not match! Authentication failed.');
+          res.send(false);
+      }
+    });
+
+    
+  } catch (err) {
+    console.error(err)
+    res.status(500).send('Erreur serveur')
+  } finally {
+    if (conn) conn.release()
   }
 });
 

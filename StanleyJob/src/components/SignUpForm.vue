@@ -11,14 +11,12 @@
 
 <script setup>    //setup: Executes before the HTML is displayed.
 import { reactive } from "vue";   //reactive : Creates an object whose changes are automatically tracked. Ex: if formData.lastname changes, Vue will update the info on the HTML.
-import { userRegister } from "@/composables/userRegister"
+import { register } from "@/composables/userAPI"
 
 const emit = defineEmits(['close'])   //defineEmits: Function that declares which events your component can emit to its parent.
 function handleClose() {
   emit('close')                       //Sends the event "close" to the parent
 }
-
-const {register} = userRegister()
 
 const formData = reactive({
   lastname: "",
@@ -94,7 +92,7 @@ const validateForm = () => {
 
 async function submitForm(){
   if (validateForm()) {
-    await register(formData.lastname, formData.firstname, formData.email, formData.birthdate, formData.password, formData.confirmPassword)
+    await register(formData)
   } else {
     console.log("erreur")
   }
@@ -213,7 +211,7 @@ input:focus[type="text"], input:focus[type="password"], input:focus[type="email"
 
 input[type='submit'] {
   width: 40%;
-  background-color: var(--bus-yellow);
+  background-color: rgb(255, 218, 52);
   cursor: pointer;
   margin-bottom: 35px;
 }
