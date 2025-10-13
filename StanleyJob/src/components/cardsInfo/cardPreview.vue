@@ -22,13 +22,11 @@
 
 <script setup>
 import { ref } from "vue";
-
 const isExpanded = ref(false);
 
 const toggleExpand = () => {
   isExpanded.value = !isExpanded.value;
 };
-
 </script>
 
 <style scoped>

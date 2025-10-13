@@ -1,10 +1,9 @@
 <script setup>
 import { RouterView } from 'vue-router';
-import NotificationContainer from '@/components/NotificationContainer.vue';
-import {useNotifications} from '@/composables/useNotifications';
+import Notif from '@/components/NotificationContainer.vue';
 </script>
 
 <template>
+  <Notif/>
   <RouterView />
-  <NotificationContainer/>
 </template>

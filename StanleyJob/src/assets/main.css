@@ -131,13 +131,14 @@ body {
   border: 7px solid #000;
   width: 80%;
   max-height: 32em;
-  margin: 2em;
+  margin-top: 2em;
   overflow-y: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
   box-shadow: -8px 8px 0px 1px #000;
   scroll-behavior: smooth;
   border-radius: 0.5em;
+  overscroll-behavior: none;
 }
 
 .listGroup::-webkit-scrollbar {

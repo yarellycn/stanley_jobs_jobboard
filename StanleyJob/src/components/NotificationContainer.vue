@@ -27,6 +27,7 @@ const { state } = useNotifications()
   right: 20px;
   display: flex;
   flex-direction: column-reverse;
+  z-index: 99999;
 }
 
 .fade-enter-active, .fade-leave-active {
