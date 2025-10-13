@@ -192,6 +192,7 @@ form {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+
 }
 
 input {
@@ -229,20 +230,5 @@ input[type='submit']:active {
 
 label {
   width: 100%;
-}
-
-@media (max-width: 767px) {
-  form {
-    font-size: 17px;
-  }
-
-  input {
-    padding: 7.5px;margin-bottom: 15px;
-    margin-bottom: 15px;
-  }
-
-  input[type='submit'] {
-    margin-bottom: 10px;
-  }
 }
 </style>
