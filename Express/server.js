@@ -112,6 +112,7 @@ app.post('/Login', async (req, res) => {
       res.json({type:"Error", message: "Wrong password."});
       res.end()
     }
+    
     // Set user info cookie
     const userInfo = {
       email: user.email,
@@ -123,19 +124,7 @@ app.post('/Login', async (req, res) => {
       httpOnly: false,
       secure: true,
       sameSite: 'Strict',
-      maxAge: 24 * 60 * 60 * 1000
-    });
-    
-    // Set logged info cookie
-    const loggedInfo = {
-      logged: true
-    };
-
-    res.cookie('logged', JSON.stringify(loggedInfo), {
-      httpOnly: false,
-      secure: true,
-      sameSite: 'Strict',
-      maxAge: 24 * 60 * 60 * 1000
+      maxAge: 7 * 24 * 60 * 60 * 1000
     });
 
     //Conexion success
