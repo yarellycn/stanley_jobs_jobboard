@@ -1,12 +1,12 @@
 <script setup>
-import CardInfo from '@/components/cardsInfo/cardPreview.vue';
-import Navbar from '@/components/navbar/navbarVue.vue';
+  import CardInfo from '@/components/cardsInfo/cardPreview.vue';
+  import Navbar from '@/components/navbar/navbarVue.vue';
 </script>
 
 <template>
+
   <div class="container">
     <div class="firstSection">
-     
         <div class="searchDiv">
           <div class="textColumn">
             <div class="title">
@@ -14,7 +14,6 @@ import Navbar from '@/components/navbar/navbarVue.vue';
               <h1 class="stanleyTitle">STANLEY JOBS</h1>
             </div>
           </div>
-
           <img src="../assets/Stanley_shrug_render.png" alt="Stanley" class="imgStanley">
         </div>
         <navbar />

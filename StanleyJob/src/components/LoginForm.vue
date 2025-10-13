@@ -7,7 +7,7 @@
     <LoginPage v-if="showLogin" @close="showLogin = false" />
 
   Script of the parent.
-    const showLogin = ref(false)
+      const showLogin = ref(false)
 -->
 
 <script setup>
@@ -136,7 +136,7 @@ input:focus[type="text"], input:focus[type="password"] {
 
 input[type='submit'] {
   width: 40%;
-  background-color: var(--bus-yellow);
+  background-color: var(--redBtn);
   cursor: pointer;
 }
 
