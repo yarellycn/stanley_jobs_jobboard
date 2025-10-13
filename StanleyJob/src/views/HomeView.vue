@@ -8,13 +8,11 @@ const title = ref('');
 const message = ref('');
 
 function addNotif(){
-
   add({
     title: title.value,
     message: message.value,
   })
 }
-
 </script>
 
 <template>
