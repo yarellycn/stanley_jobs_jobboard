@@ -1,15 +1,18 @@
+<!-- eslint-disable no-unused-vars -->
 <script setup>
-import { defineProps } from 'vue';
+  const props = defineProps({
+      title: {
+          type: String,
+          default: "Notification"
+      },
+      message: {
+        type: String
+      }
+  });
 
-const props = defineProps({
-    title: {
-        type: String,
-        default: "Notification"
-    },
-    message: {
-      type: String
-    }
-});
+  function closeNotif(){
+
+  }
 
 </script>
 
@@ -17,7 +20,7 @@ const props = defineProps({
   <div class="notification">
     <div class="header">
       {{title}}
-      <div class="close"></div>
+      <div class="close" @click="closeNotif()"></div>
     </div>
     <div class="message">
       {{ message }}
@@ -33,6 +36,7 @@ const props = defineProps({
     border: 2px solid black;
     box-shadow: black -5px 5px;
     transition: all 0.1s ease-in-out;
+    margin-bottom: 10px;
   }
 
   .notification:hover{
