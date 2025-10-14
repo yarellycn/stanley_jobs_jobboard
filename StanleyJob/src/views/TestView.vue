@@ -1,20 +1,16 @@
 <script setup>
-import Login from '@/components/LoginForm.vue';
-import {ref} from 'vue';
-import { cookies } from '@/composables/cookies';
-
-const { isLogged } = cookies();
-const logged = ref(isLogged());
-const showLogin = ref(false);
+  import { useTest } from '@/composables/useTest';
+  const { logged, changeLogged } = useTest();
+  function clicked(){
+    changeLogged();
+  }
 </script>
 
 <template>
   <main>
-    <p v-if="logged">Logged In</p>
-    <p v-else>Not logged In</p>
-
-    <button @click="showLogin = true">Click me to toggle modal</button>
-    <Login v-if="showLogin" @close="showLogin = false" />
+    <h1>Test View</h1>
+    <p>{{ logged }}</p>
+    <button @click="clicked">Toggle Logged</button>
   </main>
 </template>
 

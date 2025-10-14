@@ -36,7 +36,7 @@ const toggleExpand = () => {
   padding: 1em;
   border: 7px solid #000;
   box-shadow: -5px 5px 0px 1px #000;
-  border-radius: 7px;
+  border-radius: 0;
   background: #f5f5f5;
   transition: all 0.3s ease;
   cursor: pointer;
@@ -70,7 +70,7 @@ const toggleExpand = () => {
     box-shadow: -5px 5px 0px 1px #000;
     background-color: var(--redBtn);
     padding: 0.4em 0.6em;
-    border-radius: 5px;
+    border-radius: 0;
     text-align: center;
     color: #000;
     font-size: 1.2em;

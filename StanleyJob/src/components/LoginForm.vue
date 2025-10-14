@@ -13,7 +13,9 @@
 <script setup>
 import { ref } from 'vue';
 import { userAuth } from '@/composables/userAuth'
-import VueCookies from 'vue-cookies'
+import {cookies} from '@/composables/cookies'
+
+const {isLogged, logged, test} = cookies();
 
 // Fermeture de la page login
 const emit = defineEmits(['close'])
@@ -23,14 +25,17 @@ function handleClose() {
 }
 
 // Form
-const { auth, user } = userAuth()
+const { auth } = userAuth()
 
 const email = ref('');
 const password = ref('');
 
 async function login() {
-  const login = await auth(email.value, password.value);
+  const login = auth(email.value, password.value);
+  handleClose();
 }
+
+console.log(logged.value);
 </script>
 
 <template>
@@ -60,16 +65,16 @@ async function login() {
   width: 100vw;
   height: 100vh;
   z-index: 9999;
+  background-color: rgba(0, 0, 0, 0.164);
 }
 
 .login-container {
-  height: 600px;
+  height: 500px;
   min-height: 400px;
-  width: 500px;
+  width: 450px;
   background-color: var(--snow);
   border: 5px solid black;
   box-shadow: rgba(0, 0, 0, 0.9) -7px 7px;
-
   display: flex;
   flex-direction: column;
   align-items: center;

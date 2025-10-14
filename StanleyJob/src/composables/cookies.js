@@ -1,4 +1,10 @@
+import {ref} from 'vue';
+import { logout } from '../api/loginUser';
+
+const logged = ref(false);
+
 export function cookies(){
+
 
   function jsonParse(json){
     return json ? JSON.parse(decodeURIComponent(json)) : null;
@@ -10,18 +16,22 @@ export function cookies(){
     if (parts.length === 2) return parts.pop().split(';').shift();
   };
 
+  function test(){
+    logged.value = !logged.value;
+  }
+
   // Permet de savoir si l'utilisatur est connecté
   function isLogged(){
     if(getCookie("user")){
-      return true;
+      logged.value = true;
     } else{
-      return false;
+      logged.value = false;
     }
   }
 
   // Récupère les informations de l'utilisateur connecté
   function getUserData(item){
-    if(isLogged()){
+    if(logged.value){
       const userCookie = getCookie("user");
       const userInfo = jsonParse(userCookie);
       return userInfo[item];
@@ -29,7 +39,7 @@ export function cookies(){
       return false;
     }
   }
-   return { getUserData, isLogged };
+   return { getUserData, isLogged, logged };
 }
 
 
