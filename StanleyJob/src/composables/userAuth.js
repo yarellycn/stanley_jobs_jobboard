@@ -1,9 +1,13 @@
 import { ref } from 'vue';
-import {login, logout} from '@/api/loginUser.js'
+import {login, logout } from '@/api/loginUser.js'
 import { useNotifications } from '@/composables/useNotifications.js'
 import { cookies } from '@/composables/cookies.js';
+import { getRole, tokenValid } from '@/api/authService.js';
+
+
 const {isLogged, logged} = cookies();
-const { add } = useNotifications()
+const { add } = useNotifications();
+
 
 const formOpen = ref(false);
 
@@ -41,8 +45,18 @@ export function userAuth() {
     } catch (e) {
       add({title:"Error", message: "Error:", e});
     }
-
   }
 
-  return { auth, userLogout, formState, formOpen  }
+  async function userGetRole(){
+    try {
+      const data = await getRole()
+      console.log(data);
+      // add(data);
+      // isLogged();
+    } catch (e) {
+      // add({title:"Error", message: "Error:", e});
+    }    
+  }
+
+  return { auth, userLogout, formState, formOpen, userGetRole, tokenValid  }
 }

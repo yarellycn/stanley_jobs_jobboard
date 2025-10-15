@@ -3,18 +3,21 @@ const mariadb = require('mariadb');
 const cors = require('cors');
 const bcrypt = require('bcrypt');
 
+const jwt = require('jsonwebtoken');
+const cookieParser = require('cookie-parser');
+
 require('dotenv').config();
 const http = require('http');
 
 
 const app = express();
 const port = 3000;
-
+const SECRET = process.env.SECRET_KEY;
 
 app.use(cors({
   origin: process.env.CLIENT_URL,
   credentials: true
-}));
+}), cookieParser());
 
 // Pour lire du json
 app.use(express.json())
@@ -152,6 +155,16 @@ app.post('/Login', async (req, res) => {
           maxAge: 7 * 24 * 60 * 60 * 1000
         });
     
+        // Set jwt
+        const token = jwt.sign({ id: user.id, email: user.email, role: user.role },  process.env.SECRET_KEY, { expiresIn: '1d' });
+
+        res.cookie("token", token, {
+          httpOnly: true,
+          secure: true,
+          sameSite: "strict",
+          maxAge: 7 * 24 * 60 * 60 * 1000
+        });
+
         //Conexion success
         res.json({title:"Connected", message: "Succesfully connected."});
         res.end()
@@ -169,6 +182,7 @@ app.post('/Login', async (req, res) => {
 
 app.get('/logout', async(req, res)=> {
   res.clearCookie("user");
+  res.clearCookie("token");
   res.json({title:"Disconnected", message: "Succesfully disconnected."});
   res.end()
 });
@@ -195,8 +209,56 @@ app.get('/search', async (req, res) => {
   }
 });
 
-app.get('/post')
+// Vérifie si le token est toujours valide, retourne true ou false
+app.get('/tokenValid', (req, res) => {
+  const token = req.cookies.token;
+  if (!token) {
+    return res.send(false);
+  }
 
+  try {
+    const decoded = jwt.verify(token, process.env.SECRET_KEY);
+    return res.send(true);
+  } catch (err) {
+    return res.send(false);
+  }
+});
+
+// Vérifie le role de l'utilisateur, retounne le role ou null
+app.get('/getRole', (req, res) => {
+  const token = req.cookies.token;
+  if (!token) {
+    return res.json(null);
+  }
+  try {
+    const decoded = jwt.verify(token, process.env.SECRET_KEY);
+    return res.json(decoded.role);
+  } catch (err) {
+    return res.json(null);
+  }
+});
+
+app.get("/protected", (req, res) => {
+  const token = req.cookies.token;
+
+  if (!token) {
+    return res.status(401).json({ error: "Token manquant" });
+  }
+
+  try {
+    const decoded = jwt.verify(token, process.env.SECRET_KEY);
+
+    // Si la vérification réussit, on a accès aux infos du user
+    res.json({
+      message: "Token valide ✅",
+      user: decoded
+    });
+
+  } catch (err) {
+    // Si le token est expiré ou invalide
+    res.status(401).json({ error: "Token invalide ou expiré ❌" });
+  }
+});
 
 // Démarrage du serveur Express
 app.listen(port, () => {

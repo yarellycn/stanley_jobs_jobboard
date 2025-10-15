@@ -5,6 +5,7 @@ const state = reactive({
 })
 
 export function useNotifications() {
+  
   function add(notification) {
     const id = Date.now() + Math.random()
     state.list.push({ id, ...notification })

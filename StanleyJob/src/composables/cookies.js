@@ -16,10 +16,6 @@ export function cookies(){
     if (parts.length === 2) return parts.pop().split(';').shift();
   };
 
-  function test(){
-    logged.value = !logged.value;
-  }
-
   // Permet de savoir si l'utilisatur est connecté
   function isLogged(){
     if(getCookie("user")){
