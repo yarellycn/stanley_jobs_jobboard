@@ -120,43 +120,47 @@ app.post('/Login', async (req, res) => {
     conn = await pool.getConnection();
 
     // Retrieve user by email
-    const [rows] = await conn.query('SELECT * FROM users WHERE email = ?;', [email]);
+    const rows = await conn.query('SELECT * FROM users WHERE email = ?;', [email]);
 
     if (rows.length === 0) {
       console.log('User not found');
-      res.json({type:"Error", message: "User not found."});
-    }
+      res.json({title:"Error", message: "User not found."});
+      res.end();
+    } else{
 
-    const user = rows;
+      const user = rows[0];
+  
+      // Compare hashed password
+      const isPasswordValid = await bcrypt.compare(password, user.password);
+      if (!isPasswordValid) {
+        console.log('Passwords do not match! Authentication failed.');
+        res.json({title:"Error", message: "Wrong password."});
+        res.end()
+      } else{
 
-    // Compare hashed password
-    const isPasswordValid = await bcrypt.compare(password, user.password);
-    if (!isPasswordValid) {
-      console.log('Passwords do not match! Authentication failed.');
-      res.json({type:"Error", message: "Wrong password."});
-      res.end()
-    }
+        // Set user info cookie
+        const userInfo = {
+          email: user.email,
+          first_name: user.first_name,
+          last_name: user.last_name
+        };
     
-    // Set user info cookie
-    const userInfo = {
-      email: user.email,
-      first_name: user.first_name,
-      last_name: user.last_name
-    };
+        res.cookie('user', JSON.stringify(userInfo), {
+          httpOnly: false,
+          secure: true,
+          sameSite: 'Strict',
+          maxAge: 7 * 24 * 60 * 60 * 1000
+        });
+    
+        //Conexion success
+        res.json({title:"Connected", message: "Succesfully connected."});
+        res.end()
+      }
+    }
 
-    res.cookie('user', JSON.stringify(userInfo), {
-      httpOnly: false,
-      secure: true,
-      sameSite: 'Strict',
-      maxAge: 7 * 24 * 60 * 60 * 1000
-    });
-
-    //Conexion success
-    res.json({type:"Connected", message: "Succesfully connected."});
-    res.end()
   } catch (err) {
     console.error('Server error:', err);
-    res.json({type:"Error", message: "Server error."});
+    res.json({title:"Error", message: "Server error."});
     res.end()
   } finally {
     if (conn) conn.release();
@@ -165,7 +169,7 @@ app.post('/Login', async (req, res) => {
 
 app.get('/logout', async(req, res)=> {
   res.clearCookie("user");
-  res.json({type:"Deconnected", message: "Succesfully deconnected."});
+  res.json({title:"Disconnected", message: "Succesfully disconnected."});
   res.end()
 });
 

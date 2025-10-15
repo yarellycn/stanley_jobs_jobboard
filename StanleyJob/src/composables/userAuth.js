@@ -8,10 +8,20 @@ const { add } = useNotifications()
 export function userAuth() {
 
   async function auth(email, password) {
+    if(email === "" || password === ""){
+      add({title:"Error", message: "Please fill all fields."});
+      return false;
+    }
+
     try {
-      const data = await login(email, password)  // data est un tableau
+      const data = await login(email, password)
       add(data);
       isLogged();
+      if(data.title === "Connected"){
+        return true;
+      } else{
+        return false;
+      }
     } catch (e) {
       add({title:"Error", message: "Error:", e});
     }

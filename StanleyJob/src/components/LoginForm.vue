@@ -31,11 +31,15 @@ const email = ref('');
 const password = ref('');
 
 async function login() {
-  const login = auth(email.value, password.value);
-  handleClose();
+  try {
+    const result = await auth(email.value, password.value); // wait for the promise to resolve
+    if (result) {
+      handleClose();
+    }
+  } catch (error) {
+    console.error("Login failed:", error);
+  }
 }
-
-console.log(logged.value);
 </script>
 
 <template>

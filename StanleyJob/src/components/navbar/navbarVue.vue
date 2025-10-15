@@ -11,12 +11,10 @@
 <template>
       <Login v-if="showLogin" @close="showLogin = false" />
       <nav class="navbox">
-        <ul>
-          <li><a href="#">Jobs</a></li>
-          <li><a href="#">Companies</a></li>
-          <li v-if="logged"><a >My account</a></li>
-          <li v-if="logged"><a @click="userLogout">Logout</a></li>
-          <li v-if="!logged"><a @click="showLogin = true">Login</a></li>
-        </ul>
+        <button>Jobs</button>
+        <button>Companies</button>
+        <button v-if="logged">My account</button>
+        <button v-if="logged" @click="userLogout">Logout</button>
+        <button v-if="!logged" a @click="showLogin = true">Login</button>
       </nav>
 </template>
