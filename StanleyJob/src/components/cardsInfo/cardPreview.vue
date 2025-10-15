@@ -1,20 +1,24 @@
 <template>
-  <div class="cardContainer" @click="toggleExpand">
+  <div class="cardContainer">
     <div class="cardInfo">
-      <p class="jobTitle">Développeur</p>
+      <p class="jobTitle">{{ title }}</p>
       <div class="cardRightInfo">
-        <a href="#" class="learnMore" @click.stop="toggleExpand">
+        <a href="#" class="learnMore"
+        @click.prevent="toggleExpand"
+        :style ="{ color: isExpanded ? 'red' : 'black' }"
+        >
           {{ isExpanded ? "Close" : "Learn more" }}
         </a>
         <a href="#" class="applybtn">Postulez</a>
-        <p class="company">Amazon</p>
+        <p class="company">{{ company }}</p>
       </div>
     </div>
 
     <!-- Détails -->
     <transition name="expand">
-      <div v-if="isExpanded" class="cardDetails">
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi ea maxime quos in facilis eius minus ratione id quas iure repudiandae libero cum, mollitia laudantium rem aut sed provident necessitatibus.</p>
+      <div v-show="isExpanded" class="cardDetails">
+        <p>{{ details }}</p>
+        <p>Salaire : {{ salary }} €</p>
       </div>
     </transition>
   </div>
@@ -22,8 +26,18 @@
 
 <script setup>
 import { ref } from "vue";
-const isExpanded = ref(false);
 
+// define props for card details
+const props = defineProps({
+  id: Number,
+  title: String,
+  details: String,
+  salary: [String, Number],
+  company: String,
+});
+
+// expand div
+const isExpanded = ref(false);
 const toggleExpand = () => {
   isExpanded.value = !isExpanded.value;
 };
@@ -36,7 +50,7 @@ const toggleExpand = () => {
   padding: 1em;
   border: 7px solid #000;
   box-shadow: -5px 5px 0px 1px #000;
-  border-radius: 0;
+  border-radius: 7px;
   background: #f5f5f5;
   transition: all 0.3s ease;
   cursor: pointer;
@@ -52,53 +66,104 @@ const toggleExpand = () => {
   font-size: 1.8rem;
 }
 
-.cardRightInfo {    
+.cardRightInfo {
   display: flex;
   align-items: center;
   gap: 1em;
 }
 
 .learnMore {
-  text-decoration: underline;
-  text-decoration: none;
-  color: blue;
   cursor: pointer;
   font-size: 1.3em;
+  transition:color 0.3s ease;
 }
+
+
 
 .applybtn {
-    box-shadow: -5px 5px 0px 1px #000;
-    background-color: var(--redBtn);
-    padding: 0.4em 0.6em;
-    border-radius: 0;
-    text-align: center;
-    color: #000;
-    font-size: 1.2em;
+  box-shadow: -5px 5px 0px 1px #000;
+  background-color: var(--redBtn);
+  padding: 0.4em 0.6em;
+  border-radius: 5px;
+  text-align: center;
+  color: #000;
+  font-size: 1.2em;
 }
 
-.company{
-    font-size: 2em;
+.company {
+  font-size: 2em;
 }
 
 .cardDetails {
   margin-top: 1em;
-  padding: 1em 1em;
+  padding: 1em;
   border-top: 1px solid #ccc;
 }
 
-/* Animation */
 .expand-enter-active,
 .expand-leave-active {
   transition: all 0.3s ease;
 }
+
 .expand-enter-from,
 .expand-leave-to {
   opacity: 0;
   max-height: 0;
 }
+
 .expand-enter-to,
 .expand-leave-from {
   opacity: 1;
-  max-height: 300px;
+  max-height: 600px;
 }
+
+.cardDetails p{
+    font-size: 1.7em;
+    margin-bottom: 0.5em;
+  }
+
+@media (min-width: 576px) and (max-width: 767px){
+
+  .jobTitle {
+    font-size: 1.5rem;
+  }
+  .company {
+    font-size: 1.5rem;
+  }
+
+  .learnMore {
+    font-size: 1.1em;
+  }
+
+  .cardDetails p{
+    font-size: 1.3em;
+    margin-bottom: 0.5em;
+  }
+}
+
+@media (max-width: 575px) {
+  .jobTitle {
+    width: 30%;
+    font-size: 1.3rem;
+  }
+  .company {
+    width: 50%;
+    font-size: 1.4rem;
+  }
+  .learnMore {
+    gap: 1em;
+    font-size: 1.2em;
+  }
+  .applybtn {
+    font-size: 1em;
+    padding: 0.2em 0.2em;
+  }
+
+  .cardDetails p{
+    font-size: 1.3em;
+    margin-bottom: 0.5em;
+  }
+}
+
+
 </style>

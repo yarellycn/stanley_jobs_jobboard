@@ -169,6 +169,29 @@ app.get('/logout', async(req, res)=> {
   res.end()
 });
 
+//search bar
+
+app.get('/search', async (req, res) => {
+  try {
+    const rows = await pool.query(`SELECT 
+        advertisements.id,
+        advertisements.title AS jobTitle,
+        advertisements.description AS details,
+        advertisements.salary,
+        advertisements.start_date,
+        companies.name AS company
+      FROM advertisements
+      JOIN companies ON advertisements.compagny_id = companies.id
+    `);
+
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Erreur serveur lors de la récupération des annonces' });
+  }
+});
+
+app.get('/post')
 
 
 // Démarrage du serveur Express
