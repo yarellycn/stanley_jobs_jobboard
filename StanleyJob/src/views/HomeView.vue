@@ -30,54 +30,58 @@ watch(searchQuery, (newQuery) => {
 });
 </script>
 <template>
-  <div class="container">
-    <div class="firstSection">
-      <div class="searchDiv">
-        <div class="textColumn">
-          <div class="title">
-            <p class="subTitle">Welcome to</p>
-            <h1 class="stanleyTitle">STANLEY JOBS</h1>
-          </div>
+ <div class="container">
+  
+  <!-- HEADER SECTION -->
+  <div class="header-section">
+    <div class="searchDiv">
+      <div class="textColumn">
+        <div class="title">
+          <p class="subTitle">Welcome to</p>
+          <h1 class="stanleyTitle">STANLEY JOBS</h1>
         </div>
-        <img
-          src="../assets/Stanley_shrug_render.png"
-          alt="Stanley"
-          class="imgStanley"
+      </div>
+      <img
+        src="../assets/Stanley_shrug_render.png"
+        alt="Stanley"
+        class="imgStanley"
+      />
+    </div>
+    <navbar />
+  </div>
+
+  <!-- MAIN SECTION -->
+  <div class="main-section">
+    <div class="listGroup">
+      <div class="topListGroup">
+          <input
+            type="text"
+            class="inputSearch"
+            placeholder="Search Jobs"
+            v-model="searchQuery"
+          />
+
+        <h1>Job Listing</h1>
+      </div>
+
+      <div v-if="filteredJobs.length > 0" class="cardsContainer">
+        <CardInfo
+          v-for="job in filteredJobs"
+          :key="job.id"
+          :title="job.jobTitle"
+          :company="job.company"
+          :details="job.details"
+          :salary="job.salary"
         />
       </div>
-      <navbar />
 
-      <div class="listGroup">
-        <div class="topListGroup">
-          <div class="searchInputs">
-            <input
-              type="text"
-              class="inputSearch"
-              placeholder="Search Jobs"
-              v-model="searchQuery"
-            />
-          </div>
-          <h1>Job Listing</h1>
-        </div>
-        <div v-if="filteredJobs.length > 0">
-          <CardInfo
-            v-for="job in filteredJobs"
-            :key="job.id"
-            :title="job.jobTitle"
-            :company="job.company"
-            :details="job.details"
-            :salary="job.salary"
-          />
-        </div>
-        <p
-          v-else
-          class="noResults"
-        >
-          No results found
-        </p>
-      </div>
+      <p v-else class="noResults">
+        No results found
+      </p>
     </div>
   </div>
+</div>
+
 </template>
 
 <style>

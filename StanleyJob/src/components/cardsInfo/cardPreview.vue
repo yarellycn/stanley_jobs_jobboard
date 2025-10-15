@@ -67,9 +67,22 @@ const toggleExpand = () => {
 }
 
 .cardRightInfo {
-  display: flex;
+  word-wrap: 20%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.cardRightInfo p {
+  text-align: center;
   align-items: center;
-  gap: 1em;
+  width: 120px;
+}
+
+
+.cardRightInfo a{
+  text-align: center;
+  align-items: center;
+  width: 100px;
 }
 
 .learnMore {

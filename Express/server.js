@@ -185,7 +185,7 @@ app.get('/search', async (req, res) => {
         advertisements.start_date,
         companies.name AS company
       FROM advertisements
-      JOIN companies ON advertisements.compagny_id = companies.id
+      JOIN companies ON advertisements.company_id = companies.id
     `);
 
     res.json(rows);
