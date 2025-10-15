@@ -50,7 +50,7 @@ const toggleExpand = () => {
   padding: 1em;
   border: 7px solid #000;
   box-shadow: -5px 5px 0px 1px #000;
-  border-radius: 7px;
+  border-radius: 0px;
   background: #f5f5f5;
   transition: all 0.3s ease;
   cursor: pointer;
@@ -94,16 +94,25 @@ const toggleExpand = () => {
   transition:color 0.3s ease;
 }
 
-
-
 .applybtn {
-    box-shadow: -5px 5px 0px 1px #000;
+    box-shadow: -5px 5px #000;
     background-color: var(--color3);
     padding: 0.4em 0.6em;
     border-radius: 0;
     text-align: center;
     color: #000;
     font-size: 1.2em;
+    transition: all 0.3s;
+}
+
+.applybtn:hover {
+ box-shadow: -3px 3px #000;
+ transform: translate(-2px, 2px);
+}
+
+.applybtn:active {
+ box-shadow: none;
+ transform: translate(-5px, 5px);
 }
 
 .company {
