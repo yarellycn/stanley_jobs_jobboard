@@ -14,27 +14,21 @@
 import { ref } from 'vue';
 import { userAuth } from '@/composables/userAuth'
 import {cookies} from '@/composables/cookies'
-
-const {isLogged, logged, test} = cookies();
-
-// Fermeture de la page login
-const emit = defineEmits(['close'])
+const { auth, formState } = userAuth()
 
 function handleClose() {
-  emit('close')
+  formState()
 }
 
 // Form
-const { auth } = userAuth()
-
 const email = ref('');
 const password = ref('');
 
 async function login() {
   try {
-    const result = await auth(email.value, password.value); // wait for the promise to resolve
+    const result = await auth(email.value, password.value);
     if (result) {
-      handleClose();
+      formState()
     }
   } catch (error) {
     console.error("Login failed:", error);
@@ -66,7 +60,7 @@ async function login() {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   z-index: 9999;
   background-color: rgba(0, 0, 0, 0);

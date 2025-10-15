@@ -5,7 +5,13 @@ import { cookies } from '@/composables/cookies.js';
 const {isLogged, logged} = cookies();
 const { add } = useNotifications()
 
+const formOpen = ref(false);
+
 export function userAuth() {
+
+  function formState(){
+    formOpen.value = !formOpen.value;
+  }
 
   async function auth(email, password) {
     if(email === "" || password === ""){
@@ -38,5 +44,5 @@ export function userAuth() {
 
   }
 
-  return { auth, userLogout }
+  return { auth, userLogout, formState, formOpen  }
 }

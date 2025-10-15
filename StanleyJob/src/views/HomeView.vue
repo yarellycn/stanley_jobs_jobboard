@@ -2,10 +2,25 @@
 import { ref, onMounted, watch } from "vue";
 import CardInfo from "@/components/cardsInfo/cardPreview.vue";
 import Navbar from "@/components/navbar/navbarVue.vue";
+import LoginForm from "../components/LoginForm.vue";
+import { userAuth } from "../composables/userAuth";
+const { formOpen } = userAuth();
+
+import normal from "@/assets/Stanley_shrug.png";
+import question from "@/assets/Stanley_question.png"; 
 
 const jobs = ref([]); 
 const searchQuery = ref("");  
 const filteredJobs = ref([]); 
+
+/*
+Stanley
+normal : shrug
+question : question
+
+*/
+
+const stanley = ref(normal)
 
 // Fetch des jobs
 onMounted(async () => {
@@ -27,9 +42,11 @@ watch(searchQuery, (newQuery) => {
       job.jobTitle.toLowerCase().includes(query) ||
       job.company.toLowerCase().includes(query)
   );
+  stanley.value = filteredJobs.value.length > 0 ? normal : question;
 });
 </script>
 <template>
+  <LoginForm v-if="formOpen" />
  <div class="container">
   
   <!-- HEADER SECTION -->
@@ -42,7 +59,7 @@ watch(searchQuery, (newQuery) => {
         </div>
       </div>
       <img
-        src="../assets/Stanley_shrug_render.png"
+        :src="stanley"
         alt="Stanley"
         class="imgStanley"
       />
@@ -63,7 +80,6 @@ watch(searchQuery, (newQuery) => {
 
         <h1>Job Listing</h1>
       </div>
-
       <div v-if="filteredJobs.length > 0" class="cardsContainer">
         <CardInfo
           v-for="job in filteredJobs"
