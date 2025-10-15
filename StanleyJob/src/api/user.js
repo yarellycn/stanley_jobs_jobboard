@@ -18,7 +18,6 @@ export async function register(user){
 
   try {
     const result = await axios.post(`${BASE_URL}/signup`, mapper(user))
-
     console.log(result.data);
     return result.data;
   } catch (error) {

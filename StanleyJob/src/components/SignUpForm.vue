@@ -214,6 +214,7 @@ input[type='submit'] {
   background-color: rgb(255, 218, 52);
   cursor: pointer;
   margin-bottom: 35px;
+  font-size: 18px;
 }
 
 input[type='submit']:hover {
