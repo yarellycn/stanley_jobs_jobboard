@@ -5,12 +5,11 @@
 
 /* color palette */
 :root {
-  --cornsilk: #f9f5dc;
-  --snow: #f5eeee;
-  --grey: #d9d9d9;
-  --bgColor: #e4fd01;
-  --redBtn: var(--bgColor);
-  --topDiv: #0211B0;
+  --color1: #2008aa;
+  --color2: #f0f0f0;
+  --color3: #f2ff00;
+  --color4: #000000;
+
 }
 
 *,
@@ -24,4 +23,7 @@
 
 body {
   min-height: 100vh;
+  background-image: url('@/assets/back.png');
+  background-size: cover;
+  background-position: center;
 }

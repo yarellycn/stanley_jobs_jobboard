@@ -61,14 +61,14 @@ const toggleExpand = () => {
 .learnMore {
   text-decoration: underline;
   text-decoration: none;
-  color: blue;
+  color: var(--color1);
   cursor: pointer;
   font-size: 1.3em;
 }
 
 .applybtn {
     box-shadow: -5px 5px 0px 1px #000;
-    background-color: var(--redBtn);
+    background-color: var(--color3);
     padding: 0.4em 0.6em;
     border-radius: 0;
     text-align: center;

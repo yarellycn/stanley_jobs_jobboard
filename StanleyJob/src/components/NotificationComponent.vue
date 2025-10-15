@@ -39,7 +39,7 @@ import { useNotifications } from "@/composables/useNotifications"
   .notification{
     min-height: 70px;
     width: 250px;
-    background-color: var(--cornsilk);
+    background-color: var(--color2);
     border: 2px solid black;
     box-shadow: black -5px 5px;
     transition: all 0.1s ease-in-out;
@@ -52,7 +52,7 @@ import { useNotifications } from "@/composables/useNotifications"
 
   .header{
     color:white;
-    background-color: #0211B0;
+    background-color: var(--color1);
     border-bottom: 2px solid black;
     padding: 2px;
     display: flex;

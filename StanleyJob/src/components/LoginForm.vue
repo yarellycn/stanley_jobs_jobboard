@@ -65,14 +65,14 @@ console.log(logged.value);
   width: 100vw;
   height: 100vh;
   z-index: 9999;
-  background-color: rgba(0, 0, 0, 0.164);
+  background-color: rgba(0, 0, 0, 0);
 }
 
 .login-container {
   height: 500px;
   min-height: 400px;
   width: 450px;
-  background-color: var(--snow);
+  background-color: var(--color2);
   border: 5px solid black;
   box-shadow: rgba(0, 0, 0, 0.9) -7px 7px;
   display: flex;
@@ -82,7 +82,7 @@ console.log(logged.value);
 }
 
 .header {
-  background-color: blue;
+  background-color: var(--color1);
   height: 10%;
   width: 100%;
   padding-left: 10px;
@@ -141,7 +141,7 @@ input:focus[type="text"], input:focus[type="password"] {
 
 input[type='submit'] {
   width: 40%;
-  background-color: var(--redBtn);
+  background-color: var(--color3);
   cursor: pointer;
 }
 
