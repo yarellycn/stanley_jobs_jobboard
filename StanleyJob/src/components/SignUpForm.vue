@@ -100,86 +100,43 @@ async function submitForm(){
 </script>
 
 <template>
-  <div class="login-container">
-    <div class="header">
-      Inscription
-      <div @click="handleClose"></div>
+  <div class="popup-container">
+    <div class="header-container">
+      CREATE A NEW ACCOUNT
+      <div class="red-button" @click="handleClose"></div>
     </div>
-
     <form @submit.prevent="submitForm">
-      <label>Nom :</label>
+      <label>Last name:</label>
       <input type="text" v-model="formData.lastname" />
       <p class="error">{{ errors.lastname }}</p>
 
-      <label>Prénom :</label>
+      <label>First name:</label>
       <input type="text" v-model="formData.firstname" />
       <p class="error">{{ errors.name }}</p>
 
-      <label>Email :</label>
+      <label>Email:</label>
       <input type="email" v-model="formData.email" />
       <p class="error">{{ errors.email }}</p>
 
-      <label>Date de naissance :</label>
+      <label>Date of birth:</label>
       <input type="date" v-model="formData.birthdate" />
 
-      <label>Mot de passe :</label>
+      <label>Password:</label>
       <input type="password" v-model="formData.password" />
       <p class="error">{{ errors.password }}</p>
 
-      <label>Confirmer le mot de passe :</label>
+      <label>Confirm password:</label>
       <input type="password" v-model="formData.confirmPassword" />
       <p class="error">{{ errors.confirmPassword }}</p>
 
-      <input type="submit" value="S'Inscrire" />
+      <input type="submit" value="Sign Up" />
     </form>
-
   </div>
 </template>
 
 <style scoped>
-.login-container {
-  height: 70vh;
-  min-height: 400px;
+.popup-container {
   width: 500px;
-  background-color: var(--snow);
-  border: 5px solid black;
-  box-shadow: rgba(0, 0, 0, 0.9) -7px 7px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.header {
-  background-color: var(--platinium);
-  height: 10%;
-  width: 100%;
-  padding-left: 10px;
-  padding-right: 10px;
-  font-size: 30px;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 5px solid black;
-}
-
-.header div {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background-color:rgb(241, 8, 8);
-  border: 3px solid black;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  transition: 0.1s all;
-}
-
-.header div:hover{
-  transform: scale(0.9);
-  background-color: red;
 }
 
 form {
@@ -190,17 +147,15 @@ form {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
 }
 
 input {
   font-size: 15px;
-  width: 100%;
   padding: 10px;
   box-shadow: rgba(0, 0, 0, 0.9) -7px 7px;
   transition: all 0.1s;
   border: 0;
-  margin-bottom: 32px;
+  margin-bottom: 25px;
 }
 
 input:focus[type="text"], input:focus[type="password"], input:focus[type="email"] {
@@ -210,24 +165,25 @@ input:focus[type="text"], input:focus[type="password"], input:focus[type="email"
 }
 
 input[type='submit'] {
-  width: 40%;
-  background-color: rgb(255, 218, 52);
-  cursor: pointer;
-  margin-bottom: 35px;
   font-size: 18px;
-}
-
-input[type='submit']:hover {
-  transform: translateX(-2px) translateY(2px);
-  box-shadow: rgba(0, 0, 0, 0.9) -5px 5px;
-}
-
-input[type='submit']:active {
-  transform: translateX(-7px) translateY(7px);
-  box-shadow: none !important;
 }
 
 label {
   width: 100%;
+}
+
+@media (max-width: 767px) {
+  form {
+    font-size: 17px;
+  }
+
+  input {
+    padding: 7.5px;
+    margin-bottom: 17px;
+  }
+
+  input[type='submit'] {
+    margin-bottom: 10px;
+  }
 }
 </style>

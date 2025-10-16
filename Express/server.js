@@ -83,7 +83,7 @@ app.post('/signup', async (req, res) => {
   try {
     conn = await pool.getConnection()
     const result = await conn.query(`INSERT INTO users (first_name, last_name, email, password, birthdate, role) VALUES (?, ?, ?, ?, ?, ?);`,[first_name, last_name, email, hashedPassword, birthdate, role])
-    res.json(result);
+    res.status(200);
   } catch (err) {
     console.error(err)
     res.status(500).send('Erreur serveur')
