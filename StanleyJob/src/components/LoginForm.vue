@@ -14,7 +14,10 @@
 import { ref } from 'vue';
 import { userAuth } from '@/composables/userAuth'
 import {cookies} from '@/composables/cookies'
+import { userRegister } from '@/composables/userRegister';
+
 const { auth, formState } = userAuth()
+const {signupOpen, signupState} = userRegister();
 
 function handleClose() {
   formState()
@@ -43,13 +46,16 @@ async function login() {
         CONNECTION
         <div @click="handleClose"></div>
       </div>
-      <form onsubmit="return false">
-        <label>Email</label>
-        <input type="text" placeholder="Email" v-model="email" required/>
-        <label>Password</label>
-        <input type="password" placeholder="Password" v-model="password" required/>
-        <input type="submit" value="Login" @click="login"/>
-      </form>
+      <div class="form-container">
+        <form onsubmit="return false">
+          <label>Email</label>
+          <input type="text" placeholder="Email" v-model="email" required/>
+          <label>Password</label>
+          <input type="password" placeholder="Password" v-model="password" required/>
+          <input type="submit" value="Login" @click="login"/>
+        </form>
+        <button @click="signupState()">New ? Create an account !</button>
+      </div>
     </div>
   </div>
 </template>
@@ -112,13 +118,22 @@ async function login() {
   background-color: red;
 }
 
-form {
+.form-container {
   height: 90%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+form {
   width: 60%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  margin-bottom: 20px;
 }
 
 input {
@@ -157,6 +172,18 @@ label {
   width: 100%;
 }
 
+button {
+  font-size: 15px;
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+button:hover{
+  border-bottom: 1px solid black;
+}
 
 @keyframes popupIn {
   0% {

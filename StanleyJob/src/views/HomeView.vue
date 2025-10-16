@@ -3,15 +3,18 @@ import { ref, onMounted, watch } from "vue";
 import CardInfo from "@/components/cardsInfo/cardPreview.vue";
 import Navbar from "@/components/navbar/navbarVue.vue";
 import LoginForm from "@/components/LoginForm.vue";
+import SignUpForm from "@/components/SignUpForm.vue";
 import AccountTest from "@/components/AccountTest.vue";
 import { userAuth } from "@/composables/userAuth";
 import { useAccount } from "@/composables/useAccount";
+import { userRegister } from "@/composables/userRegister";
 
 // Stanley
 import normal from "@/assets/Stanley_shrug.png";
 import question from "@/assets/Stanley_question.png"; 
 
 const { formOpen } = userAuth();
+const {signupOpen} = userRegister();
 const { showAccount, accountState } = useAccount();
 const jobs = ref([]); 
 const searchQuery = ref("");  
@@ -42,6 +45,7 @@ watch(searchQuery, (newQuery) => {
 });
 </script>
 <template>
+  <SignUpForm v-if="signupOpen"/>
   <LoginForm v-if="formOpen" />
   <AccountTest v-if="showAccount" />
  <div class="container">
