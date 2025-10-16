@@ -267,7 +267,7 @@ app.post('/apply/:id', async (req, res) => {
     );
     // verifie si ya doublon
     if (existing.length > 0) {
-      return res.status(400).json({ title: "Already applied", message: "You already applied to this job." });
+      return res.status(409).json({ title: "Already applied", message: "You already applied to this job." });
     }
 
     // Insérer la candidature

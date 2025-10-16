@@ -1,6 +1,7 @@
 import { ref, onMounted, watch } from "vue";
 import normal from "@/assets/Stanley_shrug.png";
 import question from "@/assets/Stanley_question.png";
+import axios from "axios";
 
 export function useSearch() {
   const jobs = ref([]);
@@ -10,16 +11,20 @@ export function useSearch() {
 
   const fetchJobs = async () => {
     try {
-      const res = await fetch("http://localhost:3000/search");
-      jobs.value = await res.json();
+      const res = await axios.get("http://localhost:3000/search", {
+        withCredentials: true, 
+      });
+      jobs.value = res.data;
       filteredJobs.value = jobs.value;
     } catch (err) {
       console.error("Erreur lors du fetch:", err);
     }
   };
 
+  // window onload
   onMounted(fetchJobs);
 
+  // watch sert a observer les changements de la searchquery et maj de la liste
   watch(searchQuery, (newQuery) => {
     const querry = (newQuery || "").toLowerCase();
     filteredJobs.value = jobs.value.filter((job) => {

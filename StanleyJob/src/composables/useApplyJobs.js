@@ -1,6 +1,10 @@
 import { useNotifications } from "@/composables/useNotifications";
+import axios from "axios";
+
 
 export function useApplyJobs() {
+
+    // add: recup la fonction add de notifications
   const { add: addNotification } = useNotifications();
 
   const applyToJob = async (jobId) => {
@@ -9,17 +13,17 @@ export function useApplyJobs() {
     if (!jobId) return addNotification({ type: "error", message: "Invalid job ID." });
 
     try {
-      const res = await fetch(`http://localhost:3000/apply/${jobId}`, {
-        method: "POST",
-        credentials: "include"
-      });
+      const res = await axios.post(`http://localhost:3000/apply/${jobId}`, 
+        {},
+        { withCredentials: true });
       
-      if (!res.ok) {
-        return addNotification({ type: "error", message: "You already applying for the job." });
-      }
       addNotification({ type: "success", message: "Application submitted." });
     } catch (err) {
-      addNotification({ type: "error", message: "Network error while applying." });
+      if (err.response.status === 409)
+        addNotification({ type: "error", message: "You already applied for the job." });
+      else
+        addNotification({ type: "error", message: "Network error while applying." });
+
     }
   };
 
