@@ -11,9 +11,12 @@
 
 <script setup>    //setup: Executes before the HTML is displayed.
 import { reactive } from "vue";   //reactive : Creates an object whose changes are automatically tracked. Ex: if formData.lastname changes, Vue will update the info on the HTML.
-import { userRegister } from "@/composables/userRegister"
+import { userRegister } from "@/composables/userRegister.js"
+import {useNotifications} from "@/composables/useNotifications.js"
+
 
 const {register, signupState} = userRegister()
+const {add} = useNotifications();
 
 const formData = reactive({
   lastname: "",
@@ -41,46 +44,48 @@ const validateForm = () => {
 
   // Lastname
   if (!formData.lastname.trim()) {
-    errors.lastname = "Le nom est requis.";
+    add({title: "Error", message: "Please enter a last name"})
+
     isValid = false;
   }
 
   // Name
   if (!formData.firstname.trim()) {
-    errors.firstname = "Le prénom est requis.";
+    add({title: "Error", message: "Please enter a first name"})
     isValid = false;
   }
 
   // Email
   if (!formData.email.trim()) {
-    errors.email = "L'email est requis.";
+    add({title: "Error", message: "Please enter an email."})
     isValid = false;
   } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-    errors.email = "Email invalide.";
+    add({title: "Error", message: "Invalid email."})
     isValid = false;
   }
 
   // Birthdate
   if (!formData.birthdate.trim()) {
-    errors.birthdate = "La date de naissance est requise.";
+    add({title: "Error", message: "Please enter a birthdate."})
     isValid = false;
   }
 
   // Password
   if (!formData.password) {
-    errors.password = "Le mot de passe est requis.";
+    add({title: "Error", message: "Please enter a password."})
     isValid = false;
   } else if (formData.password.length < 8) {
-    errors.password = "Le mot de passe doit contenir au moins 8 caractères.";
+    add({title: "Error", message: "The password must be at least 8 characters long."})
     isValid = false;
   }
 
   // Confirm password
   if (!formData.confirmPassword) {
     errors.confirmPassword = "Veuillez confirmer le mot de passe.";
+    add({title: "Error", message: "Please, confirm the password."})
     isValid = false;
   } else if (formData.confirmPassword !== formData.password) {
-    errors.confirmPassword = "Les mots de passe ne correspondent pas.";
+    add({title: "Error", message: "The passwords are not the same."})
     isValid = false;
   }
 
@@ -107,26 +112,21 @@ async function submitForm(){
       <form @submit.prevent="submitForm">
         <label>Nom :</label>
         <input type="text" v-model="formData.lastname" />
-        <p class="error">{{ errors.lastname }}</p>
 
         <label>Prénom :</label>
         <input type="text" v-model="formData.firstname" />
-        <p class="error">{{ errors.name }}</p>
 
         <label>Email :</label>
         <input type="email" v-model="formData.email" />
-        <p class="error">{{ errors.email }}</p>
 
         <label>Date de naissance :</label>
         <input type="date" v-model="formData.birthdate" />
 
         <label>Mot de passe :</label>
         <input type="password" v-model="formData.password" />
-        <p class="error">{{ errors.password }}</p>
 
         <label>Confirmer le mot de passe :</label>
         <input type="password" v-model="formData.confirmPassword" />
-        <p class="error">{{ errors.confirmPassword }}</p>
 
         <input type="submit" value="S'Inscrire" />
       </form>
@@ -149,7 +149,7 @@ async function submitForm(){
 
 .login-container {
   height: 90%;
-  min-height: 400px;
+  min-height: 500px;
   width: 450px;
   background-color: var(--color2);
   border: 5px solid black;

@@ -82,17 +82,18 @@ app.get('/getUsers', async (req, res) => {
 app.post('/signup', async (req, res) => {
   const {first_name, last_name, email, password, birthdate} = req.body;
   const role = 0;
-  const saltRounds = 10;    //How many times the hashing will be executed
+  const saltRounds = 10;
   const hashedPassword = await bcrypt.hash(password, saltRounds)
 
   let conn
   try {
     conn = await pool.getConnection()
     const result = await conn.query(`INSERT INTO users (first_name, last_name, email, password, birthdate, role) VALUES (?, ?, ?, ?, ?, ?);`,[first_name, last_name, email, hashedPassword, birthdate, role])
-  //res.json(result);
+    console.log(result);
+    res.send(true);
   } catch (err) {
     console.error(err)
-    res.status(500).send('Erreur serveur')
+    res.send(false);
   } finally {
     if (conn) conn.release()
   }

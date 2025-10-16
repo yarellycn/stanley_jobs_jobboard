@@ -28,7 +28,7 @@ body {
 /* ========== HEADER SECTION ========== */
 .header-section {
   position: relative;
-  width: 80%;
+  width: 85%;
   margin-bottom: 1rem;
   display: flex;
   flex-direction: column;
@@ -44,7 +44,7 @@ body {
 }
 
 .main-section {
-  width: 80%;
+  width: 85%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -218,6 +218,15 @@ body {
 
 /* Tablet */
 @media screen and (max-width: 768px) {
+  .header-section {
+    width: 90%;
+  }
+
+  .main-section {
+    width: 90%;
+  }
+  
+  
   .title .subTitle {
     font-size: clamp(1.5rem, 6vw, 3rem);
   }
@@ -267,6 +276,7 @@ body {
 /* Mobile */
 @media screen and (max-width: 480px) {
   .header-section {
+    width:90%;
     margin-top: 5%;
     align-items: center;
     text-align: center;
@@ -287,6 +297,10 @@ body {
 
   .title .subTitle, .title .stanleyTitle {
     font-size: clamp(1.5rem, 9vw, 5rem);
+  }
+
+  .main-section {
+    width: 90%;
   }
 
   .searchDiv {
