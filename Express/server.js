@@ -99,21 +99,6 @@ app.post('/signup', async (req, res) => {
   }
 });
 
-// Récupère toutes les annonces
-app.get('/advertisements', async (req, res) => {
-  let conn;
-  try {
-    conn = await pool.getConnection()
-    const [rows] = await conn.query('SELECT * FROM users WHERE id = ?;', [id])
-    res.json(rows);
-  } catch (err) {
-    console.error(err)
-    res.status(500).send('Erreur serveur')
-  } finally {
-    if (conn) conn.release()
-  }
-});
-
 
 // Login
 app.post('/Login', async (req, res) => {
@@ -252,13 +237,54 @@ app.get("/protected", (req, res) => {
 
     // Si la vérification réussit, on a accès aux infos du user
     res.json({
-      message: "Token valide ✅",
+      message: "Token valide ",
       user: decoded
     });
 
   } catch (err) {
     // Si le token est expiré ou invalide
-    res.status(401).json({ error: "Token invalide ou expiré ❌" });
+    res.status(401).json({ error: "Token invalide ou expiré " });
+  }
+});
+
+// Postuler à une annonce
+
+app.post('/apply/:id', async (req, res) => {
+  const token = req.cookies.token;
+  // si pas connecté renvoi erreur (a patch en affichant un form pour postuler malgré pas connecté)
+  if (!token) return res.status(401).json({ title: "You must be logged in" });
+
+  let conn;
+  try {
+    const decoded = jwt.verify(token, SECRET);
+    const userId = decoded.id;
+    const adId = req.params.id;
+
+    conn = await pool.getConnection();
+
+    // Vérifier si l'apply existe déjà
+    const existing = await conn.query(
+      'SELECT * FROM applications WHERE user_id = ? AND advertisements_id = ?',
+      [userId, adId]
+    );
+    // verifie si ya doublon
+    if (existing.length > 0) {
+      return res.status(409).json({ title: "Already applied", message: "You already applied to this job." });
+    }
+
+    // Insérer la candidature
+    await conn.query(
+      'INSERT INTO applications (user_id, advertisements_id, application_date, statut) VALUES (?, ?, NOW(), 1)',
+      [userId, adId]
+    );
+
+    res.json({ title: "Applied", message: "Application submitted." });
+
+  } catch (err) {
+    console.error('Error on apply:', err);
+    res.status(500).json({ title: "Error", message: "Server error." });
+  } finally {
+    if (conn) conn.release();
   }
 });
 

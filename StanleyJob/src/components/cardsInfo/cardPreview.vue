@@ -9,7 +9,7 @@
         >
           {{ isExpanded ? "Close" : "Learn more" }}
         </a>
-        <a href="#" class="applybtn">Postulez</a>
+        <a href="#" class="applybtn" @click.prevent="onApply">Apply</a>
         <p class="company">{{ company }}</p>
       </div>
     </div>
@@ -41,6 +41,15 @@ const isExpanded = ref(false);
 const toggleExpand = () => {
   isExpanded.value = !isExpanded.value;
 };
+
+const applyJobs = defineEmits(['apply']);
+
+const onApply = () => {
+  if (!props.id) {
+    return;
+  }
+  applyJobs("apply", props.id);
+};
 </script>
 
 <style scoped>
@@ -70,6 +79,7 @@ const toggleExpand = () => {
   word-wrap: 20%;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
 }
 
 .cardRightInfo p {
