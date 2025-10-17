@@ -222,22 +222,49 @@ body {
 }
 
 /* =============== FORM ================ */
+form {
+  font-size: 19px;
+  height: 90%;
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
 
+input, .mainbutton {
+  font-size: 15px;
+  padding: 10px;
+  box-shadow: rgba(0, 0, 0, 0.9) -7px 7px;
+  transition: all 0.1s;
+  border: 0;
+  margin-bottom: 25px;
+}
+
+input[type="text"], input[type="email"], input[type="date"], input[type="password"]{
+  width: 100%
+}
+
+input:focus[type="text"], input:focus[type="email"], input:focus[type="date"], input:focus[type="password"]{
+  box-shadow: rgba(0, 0, 0, 0.9) 0 3px;
+  transform: translateX(-7px) translateY(7px);
+  outline: none;
+}
 
 /* =========== SUBMIT BUTTON =========== */
-input[type='submit'] {
+input[type='submit'], .mainbutton {
   width: 40%;
   background-color: var(--color3);
   cursor: pointer;
   font-size: 18px;
 }
 
-input[type='submit']:hover {
+input[type='submit']:hover, .mainbutton:hover {
   transform: translateX(-2px) translateY(2px);
   box-shadow: rgba(0, 0, 0, 0.9) -5px 5px;
 }
 
-input[type='submit']:active {
+input[type='submit']:active, .mainbutton:active {
   transform: translateX(-7px) translateY(7px);
   box-shadow: none !important;
 }

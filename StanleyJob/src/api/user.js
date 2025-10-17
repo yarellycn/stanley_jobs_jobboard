@@ -2,7 +2,7 @@ import axios from "axios";
 
 const BASE_URL="http://localhost:3000"
 
-function mapper(user){
+function mapper(user) {
   const {
     lastname: last_name,
     firstname: first_name,
@@ -14,7 +14,7 @@ function mapper(user){
   return { last_name, first_name, email, birthdate, password }
 }
 
-export async function register(user){
+export async function register(user) {
 
   try {
     const result = await axios.post(`${BASE_URL}/signup`, mapper(user))
@@ -26,12 +26,12 @@ export async function register(user){
   }
 }
 
-export async function update(id, user){
+export async function update(id, user) {
 
   try {
     const result = await axios.put(`${BASE_URL}/user`, {
       id,
-      ...mapper(user)
+      ...user
     })
     console.log(result.data);
     return result.data;

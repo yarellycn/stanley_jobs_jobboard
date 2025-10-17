@@ -72,12 +72,12 @@ app.get('/getUsers', async (req, res) => {
   }
 });
 
-
+//Add a new user to the data base
 app.post('/signup', async (req, res) => {
   const {first_name, last_name, email, password, birthdate} = req.body;
   const role = 0;
-  const saltRounds = 10;    //How many times the hashing will be executed
-  const hashedPassword = await bcrypt.hash(password, saltRounds)
+  const saltRounds = 10;          //How many times the hashing will be executed
+  const hashedPassword = await bcrypt.hash(password, saltRounds)          //Hash the password
 
   let conn
   try {
@@ -92,14 +92,15 @@ app.post('/signup', async (req, res) => {
   }
 });
 
+//Edit a user's information on the data base
 app.put('/user', async (req, res) => {
   const {id, first_name, last_name, email, birthdate} = req.body;
 
   let conn
   try {
     conn = await pool.getConnection()
-    const result = await conn.query(`UPDATE users SET first_name = ?, last_name = ?, email = ?, birthdate WHERE id = ?;`,[first_name, last_name, email, birthdate, id])
-    res.json(result);
+    const result = await conn.query(`UPDATE users SET first_name = ?, last_name = ?, email = ?, birthdate = ? WHERE id = ?;`,[first_name, last_name, email, birthdate, id])
+    res.status(200);
   } catch (err) {
     console.error(err)
     res.status(500).send('Erreur serveur')
@@ -153,9 +154,11 @@ app.post('/Login', async (req, res) => {
 
         // Set user info cookie
         const userInfo = {
+          id: user.id,
           email: user.email,
           first_name: user.first_name,
-          last_name: user.last_name
+          last_name: user.last_name,
+          birthdate: user.birthdate
         };
     
         res.cookie('user', JSON.stringify(userInfo), {

@@ -1,6 +1,8 @@
 <script setup>
 import { ref, defineModel, onMounted } from "vue";
 import { cookies } from '@/composables/cookies';
+import { update } from "@/composables/userAPI";
+import moment from "moment"
 
 const { getUserData } = cookies();
 
@@ -11,6 +13,7 @@ const user = defineModel({
         last_name: "",
         email: "",
         birthdate: "",
+        password: "",
     }),
 })
 
@@ -18,6 +21,8 @@ onMounted(() => {
     const data = getUserData()
     console.log(data)
     user.value = data
+    const birthdate = moment(user.value.birthdate).format("YYYY-MM-DD")
+    user.value.birthdate = birthdate
 })
 
 const isEditing = ref(false)
@@ -25,18 +30,27 @@ function toggleEdit(){
     isEditing.value = !isEditing.value
 }
 
+const changePassword = ref(false)
+function toggleChangePassword(){
+    changePassword.value = !changePassword.value
+}
+
+async function updateUser(){
+    await update(user.value.id, user.value)
+}
+
 </script>
 
 <template>
-    <div class="profile-container">
+    <div class="profile-container" v-if="!changePassword">
         <div class="profileheader">
             <p class="subtitle">My Profile</p>
             <button @click="toggleEdit">
                 <img src="../assets/edit.png" v-if="!isEditing"></img>
-                <img src="../assets/back.png" v-else></img>
+                <img src="../assets/close.png" v-else></img>
             </button>
         </div>
-        <form id="showProfile">
+        <form id="showProfile" @submit.prevent="updateUser">
             <label>Last name:</label>
             <input :disabled="!isEditing" type="text" v-model="user.last_name"/>
 
@@ -47,10 +61,30 @@ function toggleEdit(){
             <input :disabled="!isEditing" type="email" v-model="user.email"/>
 
             <label>Date of birth:</label>
-            <input :disabled="!isEditing" ype="date" v-model="user.birthdate"/>
+            <input :disabled="!isEditing" type="date" v-model="user.birthdate"/>
 
-            <button class="mainbutton" v-if="!isEditing">Change password</button>
-            <input type="submit" v-else value="Submit" />
+            <button class="mainbutton" v-if="!isEditing" @click="toggleChangePassword">Change password</button>
+            <input type="submit" v-else value="Submit"/>
+        </form>
+    </div>
+    <div class="profile-container" v-else>
+        <div class="change-pass-header">
+            <p class="subtitle">Change Password</p>
+            <button @click="toggleChangePassword">
+                <img src="../assets/close.png"></img>
+            </button>
+        </div>
+        <form id="showProfile">
+            <label>Insert your current password:</label>
+            <input type="password"/>
+
+            <label>Insert your new password:</label>
+            <input type="password"/>
+
+            <label>Confirm your new password:</label>
+            <input type="password"/>
+
+            <input type="submit" value="Submit" />
         </form>
     </div>
 </template>
@@ -68,12 +102,21 @@ function toggleEdit(){
 .profileheader{
     /* background-color: blueviolet; */
     display: flex;
-    gap: 10px;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: space-between;
     height: 15%;
-    margin-left: 70px;
-    width: 25%;
+    margin-left: 160px;
+    width: 35%;
+}
+
+.change-pass-header{
+    /* background-color: blueviolet; */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 15%;
+    margin-left: 115px;
+    width: 42%;
 }
 
 .subtitle{
@@ -87,33 +130,13 @@ img{
     align-self: center;
     height: 30px;
     width: 30px;
+    cursor: pointer;
 }
 
-form {
-  font-size: 19px;
-  height: 90%;
-  width: 60%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  /* background-color: aqua; */
-}
-
-input {
-  font-size: 15px;
-  width: 100%;
-  padding: 10px;
-  box-shadow: rgba(0, 0, 0, 0.9) -7px 7px;
-  transition: all 0.1s;
-  border: 0;
-  margin-bottom: 32px;
-}
-
-input:focus[type="text"], input:focus[type="password"], input:focus[type="email"] {
-  box-shadow: rgba(0, 0, 0, 0.9) 0 3px;
-  transform: translateX(-7px) translateY(7px);
-  outline: none;
+.mainbutton{
+    height: 42px;
+    margin-bottom: 25px;
+    border: none;
 }
 
 label {

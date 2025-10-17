@@ -1,17 +1,8 @@
-<!--
-  Button to call the SignUp form.
-    <button @click="showSignUp = true">Click me to toggle modal</button>
-
-  Call the SignUp form.
-    <SignUpPage v-if="showSignUp" @close="showSignUp = false" />
-
-  Script of the parent.
-    const showSignUp = ref(false)
--->
-
 <script setup>    //setup: Executes before the HTML is displayed.
 import { reactive } from "vue";   //reactive : Creates an object whose changes are automatically tracked. Ex: if formData.lastname changes, Vue will update the info on the HTML.
 import { register } from "@/composables/userAPI"
+import { useNotifications } from "@/composables/useNotifications.js"
+const { add } = useNotifications()
 
 const emit = defineEmits(['close'])   //defineEmits: Function that declares which events your component can emit to its parent.
 function handleClose() {
@@ -25,7 +16,7 @@ const formData = reactive({
   birthdate: "",
   password: "",
   confirmPassword: "",
-})
+});
 
 const errors = reactive({
   lastname: "",
@@ -94,6 +85,7 @@ async function submitForm(){
   if (validateForm()) {
     await register(formData)
   } else {
+    add({title:"Error", message: Object.values(errors)});
     console.log("erreur")
   }
 }
@@ -108,26 +100,21 @@ async function submitForm(){
     <form @submit.prevent="submitForm">
       <label>Last name:</label>
       <input type="text" v-model="formData.lastname" />
-      <p class="error">{{ errors.lastname }}</p>
 
       <label>First name:</label>
       <input type="text" v-model="formData.firstname" />
-      <p class="error">{{ errors.name }}</p>
 
       <label>Email:</label>
       <input type="email" v-model="formData.email" />
-      <p class="error">{{ errors.email }}</p>
 
       <label>Date of birth:</label>
       <input type="date" v-model="formData.birthdate" />
 
       <label>Password:</label>
       <input type="password" v-model="formData.password" />
-      <p class="error">{{ errors.password }}</p>
 
       <label>Confirm password:</label>
       <input type="password" v-model="formData.confirmPassword" />
-      <p class="error">{{ errors.confirmPassword }}</p>
 
       <input type="submit" value="Sign Up" />
     </form>
@@ -137,31 +124,6 @@ async function submitForm(){
 <style scoped>
 .popup-container {
   width: 500px;
-}
-
-form {
-  font-size: 19px;
-  height: 90%;
-  width: 60%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-input {
-  font-size: 15px;
-  padding: 10px;
-  box-shadow: rgba(0, 0, 0, 0.9) -7px 7px;
-  transition: all 0.1s;
-  border: 0;
-  margin-bottom: 25px;
-}
-
-input:focus[type="text"], input:focus[type="password"], input:focus[type="email"] {
-  box-shadow: rgba(0, 0, 0, 0.9) 0 3px;
-  transform: translateX(-7px) translateY(7px);
-  outline: none;
 }
 
 input[type='submit'] {
@@ -184,6 +146,19 @@ label {
 
   input[type='submit'] {
     margin-bottom: 10px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px){
+  input {
+    margin-bottom: 18px;
+    padding-bottom: 5px;
+  }
+}
+
+@media (min-width: 1024px) {
+  input {
+    margin-bottom: 15px;
   }
 }
 </style>
