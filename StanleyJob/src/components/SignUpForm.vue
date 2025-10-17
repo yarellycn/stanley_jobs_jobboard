@@ -1,9 +1,8 @@
 <script setup>    //setup: Executes before the HTML is displayed.
 import { reactive } from "vue";   //reactive : Creates an object whose changes are automatically tracked. Ex: if formData.lastname changes, Vue will update the info on the HTML.
 import { useNotifications } from "@/composables/useNotifications.js"
-import {userAPI} from "@/composables/userAPI.js";
+import {register, signupState} from "@/composables/userAPI.js";
 
-const { register, signupOpen, signupState } = userAPI();
 const { add } = useNotifications()
 
 const formData = reactive({
@@ -75,34 +74,33 @@ async function submitForm(){
 
 <template>
   <div class="popup-container">
-    <div class="login-container">
+  <div class="login-container">
       <div class="header">
-        Inscription
-        <div @click="signupOpen=false"></div>
+        CREATE A NEW ACCOUNT
+        <!-- <div @click="signupOpen=false"></div> -->
+        <div class="red-button" @click="signupState"></div>
       </div>
-
-      <form @submit.prevent="submitForm">
-        <label>Nom :</label>
+      <form class="form-popup" @submit.prevent="submitForm">
+        <label>Last name:</label>
         <input type="text" v-model="formData.lastname" />
 
-        <label>Prénom :</label>
+        <label>First name:</label>
         <input type="text" v-model="formData.firstname" />
 
-        <label>Email :</label>
+        <label>Email:</label>
         <input type="email" v-model="formData.email" />
 
-        <label>Date de naissance :</label>
+        <label>Date of birth:</label>
         <input type="date" v-model="formData.birthdate" />
 
-        <label>Mot de passe :</label>
+        <label>Password:</label>
         <input type="password" v-model="formData.password" />
 
-        <label>Confirmer le mot de passe :</label>
+        <label>Confirm password:</label>
         <input type="password" v-model="formData.confirmPassword" />
 
-        <input type="submit" value="S'Inscrire" />
+        <input type="submit" value="Sign Up" />
       </form>
-
     </div>
   </div>
 </template>

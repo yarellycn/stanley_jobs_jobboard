@@ -1,46 +1,145 @@
 <script setup>
-import { ref, defineModel, onMounted } from "vue";
+import { ref, reactive, defineModel, onMounted } from "vue";
 import { cookies } from '@/composables/cookies';
-import { userAPI } from "@/composables/userAPI.js";
-import moment from "moment";
+import { updateUser, updatePassword } from "@/composables/userAPI.js";
+import { useNotifications } from "@/composables/useNotifications.js"
+import moment from "moment"
 
+const {add} = useNotifications();
 const { getUserData } = cookies();
-const { update } = userAPI(); // ✅ récupère la fonction update
 
-const user = defineModel({
+const model = defineModel({
     type: Object,
     default: () => ({
-        first_name: "",
-        last_name: "",
-        email: "",
-        birthdate: "",
-        password: "",
+        user: {
+            first_name: "",
+            last_name: "",
+            email: "",
+            birthdate: "",
+        },
+        password: {
+            current_password: "",
+            new_password: "",
+            confirm_new_password: "",
+        }
     }),
 })
 
+//Get the value from the form and settle it on const model
 onMounted(() => {
     const data = getUserData()
-    user.value = data
-    user.value.birthdate = moment(user.value.birthdate).format("YYYY-MM-DD")
+    const birthdate = moment(data.birthdate).format("YYYY-MM-DD")
+
+    console.log(data)
+    model.value = {
+        ...model.value,
+        user: {
+            ...data,
+            birthdate
+        }
+    }
 })
 
+const validateProfileForm = () => {
+  let isValid = true;
+
+  // Lastname
+  if (!model.value.user.last_name.trim()) {
+    add({title: "Error", message: "Please enter a last name"})
+
+    isValid = false;
+  }
+
+  // Name
+  if (!model.value.user.first_name.trim()) {
+    add({title: "Error", message: "Please enter a first name"})
+    isValid = false;
+  }
+
+  // Email
+  if (!model.value.user.email.trim()) {
+    add({title: "Error", message: "Please enter an email."})
+    isValid = false;
+  } else if (!/\S+@\S+\.\S+/.test(model.value.user.email)) {
+    add({title: "Error", message: "Invalid email."})
+    isValid = false;
+  }
+
+  // Birthdate
+  if (!model.value.user.birthdate.trim()) {
+    add({title: "Error", message: "Please enter a birthdate."})
+    isValid = false;
+  }
+
+  return isValid;
+};
+
+const validatePasswordForm = () => {
+    let isValid = true;
+
+    // Current password
+    if (!model.value.user.current_password) {
+    add({title: "Error", message: "Please enter your current password."})
+    isValid = false;
+//   } else if (model.value.user.password.length < 8) {
+//     add({title: "Error", message: "The password must be at least 8 characters long."})
+//     isValid = false;
+    }
+
+    //New password
+    if (!model.value.user.new_password) {
+        add({title: "Error", message: "Please enter a new password."})
+        isValid = false;
+    } else if (model.value.user.new_password.length < 8) {
+        add({title: "Error", message: "The password must be at least 8 characters long."})
+        isValid = false;
+    }
+
+  // Confirm password
+    if (!model.value.user.confirm_new_password) {
+        add({title: "Error", message: "Please, confirm the password."})
+        isValid = false;
+    } else if (model.value.user.confirm_new_password !== model.value.user.new_password) {
+        add({title: "Error", message: "The passwords are not the same."})
+        isValid = false;
+    }
+
+  return isValid;
+}
+
 const isEditing = ref(false)
-function toggleEdit(){
+function toggleEdit() {
     isEditing.value = !isEditing.value
 }
 
-const changePassword = ref(false)
-function toggleChangePassword(){
-    changePassword.value = !changePassword.value
+const isChangingPassword = ref(false)
+function toggleChangePassword() {
+    isChangingPassword.value = !isChangingPassword.value
 }
 
-async function updateUser(){
-    await update(user.value.id, user.value)
+async function submitUserForm() {
+    if (validateProfileForm()) {
+        const res = await updateUser(model.value.user)
+        if (res.success) {
+            isEditing.value = false;
+            add({title: "Success", message: "Your changes have been registered."})
+        }
+    }
+}
+
+async function submitPassword() {
+    if (validatePasswordForm()) {
+        const res = await updatePassword(model.value.password)
+        if (res.success) {
+            isChangingPassword.value = false;
+            add({title: "Success", message: "Your password has been modified."})
+        }
+    }
 }
 </script>
 
 <template>
-    <div class="profile-container" v-if="!changePassword">
+    <div class="profile-container" v-if="!isChangingPassword">
         <div class="profileheader">
             <p class="subtitle">My Profile</p>
             <button @click="toggleEdit" class="editBtn">
@@ -48,18 +147,18 @@ async function updateUser(){
                 <img src="../assets/close.png" v-else></img>
             </button>
         </div>
-        <form id="showProfile" @submit.prevent="updateUser">
+        <form class="form-popup" id="showProfile" @submit.prevent="submitUserForm">
             <label>Last name:</label>
-            <input :disabled="!isEditing" type="text" v-model="user.last_name"/>
+            <input :disabled="!isEditing" type="text" v-model="model.user.last_name"/>
 
             <label>First name:</label>
-            <input :disabled="!isEditing" type="text" v-model="user.first_name"/>
+            <input :disabled="!isEditing" type="text" v-model="model.user.first_name"/>
 
             <label>Email:</label>
-            <input :disabled="!isEditing" type="email" v-model="user.email"/>
+            <input :disabled="!isEditing" type="email" v-model="model.user.email"/>
 
             <label>Date of birth:</label>
-            <input :disabled="!isEditing" type="date" v-model="user.birthdate"/>
+            <input :disabled="!isEditing" type="date" v-model="model.user.birthdate"/>
 
             <button class="mainbutton" v-if="!isEditing" @click="toggleChangePassword">Change password</button>
             <input type="submit" v-else value="Submit"/>
@@ -72,17 +171,17 @@ async function updateUser(){
                 <img src="../assets/close.png"></img>
             </button>
         </div>
-        <form id="showProfile">
+        <form class="form-popup" id="showProfile" @submit.prevent="submitPassword">
             <label>Insert your current password:</label>
-            <input type="password"/>
+            <input type="password" v-model="model.password.current_password"/>
 
             <label>Insert your new password:</label>
-            <input type="password"/>
+            <input type="password" v-model="model.password.new_password"/>
 
             <label>Confirm your new password:</label>
-            <input type="password"/>
+            <input type="password" v-model="model.password.confirm_new_password"/>
 
-            <input type="submit" value="Submit" />
+            <input type="submit" value="Submit"/>
         </form>
     </div>
 </template>
@@ -124,7 +223,7 @@ async function updateUser(){
     justify-items: center;
 }
 
-img{
+.icon{
     align-self: center;
     height: 30px;
     width: 30px;

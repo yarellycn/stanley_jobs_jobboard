@@ -8,12 +8,11 @@ import MyAccount from "../components/MyAccount.vue";
 import FormAnonApply from "@/components/formApply/formAnonApply.vue";
 
 import { userAuth } from "@/composables/userAuth";
-import {userAPI} from "@/composables/userAPI";
 import { useAccount } from "@/composables/useAccount";
 import { useSearch } from "@/composables/useSearch";
 import { useApplyJobs } from "@/composables/useApplyJobs";
+import { signupOpen } from "../composables/userAPI";
 
-const { signupOpen } = userAPI();
 const { formOpen } = userAuth();
 const { showAccount } = useAccount();
 const { searchQuery, filteredJobs, stanley } = useSearch();

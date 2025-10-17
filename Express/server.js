@@ -97,23 +97,30 @@ app.post('/signup', async (req, res) => {
 
 //Edit a user's information on the data base
 app.put('/user', async (req, res) => {
-  const {id, first_name, last_name, email, birthdate} = req.body;
+  const {first_name, last_name, email, birthdate} = req.body;
+  const token = req.cookies.token;
+
+  // si pas connecté renvoi erreur
+  if (!token) return res.status(401).json({ title: "You must be logged in" });
+
 
   let conn
   try {
+    const decoded = jwt.verify(token, SECRET);
+    const userId = decoded.id;
     conn = await pool.getConnection()
-    const result = await conn.query(`UPDATE users SET first_name = ?, last_name = ?, email = ?, birthdate = ? WHERE id = ?;`,[first_name, last_name, email, birthdate, id])
-
+    
+    const result = await conn.query(`UPDATE users SET first_name = ?, last_name = ?, email = ?, birthdate = ? WHERE id = ?;`,[first_name, last_name, email, birthdate, userId])
+   
     res.clearCookie("user");
 
-    
     // Set user info cookie
     const userInfo = {
-      id: id,
+      id: userId,
       email: email,
       first_name: first_name,
       last_name: last_name,
-      birthdate: birthdate,
+      birthdate: birthdate
     };
 
     res.cookie('user', JSON.stringify(userInfo), {
@@ -123,9 +130,10 @@ app.put('/user', async (req, res) => {
       overwrite: true,
       maxAge: 7 * 24 * 60 * 60 * 1000
     });
-
-    res.json({title:"Updated", message: "Account succesfully updated."});
     
+    res.json({success:true, title:"Updated", message: "Account succesfully updated."});
+    res.status(200);
+    res.end()
   } catch (err) {
     console.error(err)
     res.json({title:"Error", message: "Your account couldn't be updated."});
@@ -134,6 +142,64 @@ app.put('/user', async (req, res) => {
     if (conn) conn.release()
   }
 })
+
+//Edit password
+app.post('/user/password', async (req, res) => {
+  const { password, new_password } = req.body;
+  const token = req.cookies.token;
+
+  console.log("Change password attempt with password:", password)
+
+    // si pas connecté renvoi erreur
+  if (!token) return res.status(401).json({ title: "You must be logged in" });
+
+  let conn;
+  try {
+    const decoded = jwt.verify(token, SECRET);
+    const userId = decoded.id;
+    conn = await pool.getConnection();
+
+    // Retrieve user by email
+    const rows = await conn.query('SELECT * FROM users WHERE id = ?;', [userId]);
+
+    if (rows.length === 0) {
+      console.log('User not found');
+      res.json({title:"Error", message: "User not found."});
+      res.end();
+    } else{
+
+      const user = rows[0];
+  
+      // Compare hashed password
+      const arePasswordsSame = await bcrypt.compare(password, user.password);
+      if (!arePasswordsSame) {
+        console.log('Passwords do not match! Authentication failed.');
+        res.json({title:"Error", message: "Wrong password."});
+        res.end()
+      } else{
+
+        //TODO: ici, sauvegarder le nouveau mot de passe dans la DB
+        const saltRounds = 10;          //How many times the hashing will be executed
+        const hashedPassword = await bcrypt.hash(new_password, saltRounds)          //Hash the password
+        const result = await conn.query(`UPDATE users SET password = ? WHERE id = ?;`,
+          [hashedPassword, userId])
+
+         console.log(result);
+
+        //Conexion success
+        res.json({title:"Success", message: "Succesfully modified password."});
+        res.end()
+      }
+    }
+
+  } catch (err) {
+    console.error('Server error:', err);
+    res.json({title:"Error", message: "Server error."});
+    res.end()
+  } finally {
+    if (conn) conn.release()
+  }
+});
 
 // Récupère toutes les annonces
 app.get('/advertisements', async (req, res) => {
@@ -180,7 +246,6 @@ app.post('/Login', async (req, res) => {
 
         // Set user info cookie
         const userInfo = {
-          id: user.id,
           email: user.email,
           first_name: user.first_name,
           last_name: user.last_name,

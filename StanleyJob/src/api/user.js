@@ -21,20 +21,20 @@ export async function register(user) {
     console.log(result.data);
     return result.data;
   } catch (error) {
-    console.error('Erreur API login:', error)
+    console.error('Erreur API signup:', error)
     throw error
   }
 }
 
-export async function update(id, user) {
+export async function updateUser(user) {
 
   try {
-    const result = await axios.put(`${BASE_URL}/user`, {
-      id,
-      ...user
-    },  {withCredentials: true})
+    const result = await axios.put(`${BASE_URL}/user`, user,
+        { withCredentials: true })
+    console.log(result.data);
     return result.data;
   } catch (error) {
+    console.error('Erreur API updateUser:', error)
     return {title: "Error", message: "Server error"};
   }
 }
@@ -52,4 +52,17 @@ export async function getApplications() {
   
 }
 
-export default { register, update, getApplications }
+export async function updatePassword(passwordToVerify) {
+
+  try {
+    const result = await axios.put(`${BASE_URL}/user/password`, passwordToVerify,
+        { withCredentials: true })
+    console.log(result.data);
+    return result.data;
+  } catch (error) {
+    console.error('Erreur API updatePassword:', error)
+    throw error
+  }
+}
+
+export default { register, updateUser, updatePassword, getApplications }

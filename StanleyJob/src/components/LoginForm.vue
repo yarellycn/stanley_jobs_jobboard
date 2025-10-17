@@ -1,11 +1,9 @@
 <script setup>
 import { ref } from "vue";
 import { userAuth } from "@/composables/userAuth";
-import { cookies } from "@/composables/cookies";
-import {userAPI} from "@/composables/userAPI.js";
+import { signupState} from "@/composables/userAPI.js";
 
 const { auth, formState } = userAuth();
-const { signupState } = userAPI();
 
 function handleClose() {
   formState();
@@ -35,7 +33,7 @@ async function login() {
         <div @click="handleClose"></div>
       </div>
       <div class="form-container">
-        <form onsubmit="return false">
+        <form class="form-login" onsubmit="return false">
           <label>Email</label>
           <input type="text" placeholder="Email" v-model="email" required />
           <label>Password</label>
@@ -47,7 +45,7 @@ async function login() {
           />
           <input type="submit" value="Login" @click="login" />
         </form>
-        <button @click="signupState()">New ? Create an account !</button>
+        <button class="create-account" @click="signupState()">New ? Create an account !</button>
       </div>
     </div>
   </div>
@@ -120,7 +118,8 @@ async function login() {
   align-items: center;
 }
 
-form {
+.form-login {
+  height: 50%;
   width: 60%;
   display: flex;
   flex-direction: column;
@@ -136,6 +135,8 @@ form {
 
 input {
   font-size: 1.3em;
+/* .input-login {
+  font-size: 15px; */
   width: 100%;
   padding: 10px;
   box-shadow: rgba(0, 0, 0, 0.9) -7px 7px;
@@ -173,7 +174,7 @@ label {
   font-size: 1.5em;
 }
 
-button {
+.create-account {
   font-size: 15px;
   background-color: transparent;
   border: 0;

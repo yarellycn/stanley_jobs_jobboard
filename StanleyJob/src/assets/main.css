@@ -182,7 +182,7 @@ body {
 }
 
 .topListGroup input {
-  width: 40%;
+  width: 40% !important;
   min-width: 120px;
 }
 

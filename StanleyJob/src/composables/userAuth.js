@@ -5,7 +5,7 @@ import { cookies } from '@/composables/cookies.js';
 import { getRole, tokenValid } from '@/api/authService.js';
 
 
-const {isLogged, logged} = cookies();
+const {isLogged} = cookies();
 const { add } = useNotifications();
 
 

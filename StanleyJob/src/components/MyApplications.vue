@@ -1,8 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import { userAPI } from '../composables/userAPI'
+import { getApplications } from '../composables/userAPI'
 
-const { getApplications } = userAPI()
 const applications = ref([])
 
 onMounted(async () => {

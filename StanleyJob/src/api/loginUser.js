@@ -14,7 +14,6 @@ export async function login(email, password) {
   }
 }
 
-
 // Fonction pour se déconnecter
 export async function logout() {
   try {
