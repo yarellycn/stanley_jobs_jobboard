@@ -1,7 +1,7 @@
 import { ref, onMounted, watch } from "vue";
 import normal from "@/assets/Stanley_shrug.png";
 import question from "@/assets/Stanley_question.png";
-import axios from "axios";
+import { APIgetJobs } from "@/api/useSearch.js";
 
 export function useSearch() {
   const jobs = ref([]);
@@ -11,27 +11,24 @@ export function useSearch() {
 
   const fetchJobs = async () => {
     try {
-      const res = await axios.get("http://localhost:3000/search", {
-        withCredentials: true, 
-      });
-      jobs.value = res.data;
-      filteredJobs.value = jobs.value;
+      const data = await APIgetJobs();
+      jobs.value = data;
+      filteredJobs.value = data;
     } catch (err) {
       console.error("Erreur lors du fetch:", err);
     }
   };
 
-  // window onload
   onMounted(fetchJobs);
 
-  // watch sert a observer les changements de la searchquery et maj de la liste
   watch(searchQuery, (newQuery) => {
-    const querry = (newQuery || "").toLowerCase();
+    const query = (newQuery || "").toLowerCase();
     filteredJobs.value = jobs.value.filter((job) => {
       const title = (job.jobTitle || job.title || "").toLowerCase();
       const company = (job.company || job.employer || "").toLowerCase();
-      return title.includes(querry) || company.includes(querry);
+      return title.includes(query) || company.includes(query);
     });
+
     stanley.value = filteredJobs.value.length > 0 ? normal : question;
   });
 

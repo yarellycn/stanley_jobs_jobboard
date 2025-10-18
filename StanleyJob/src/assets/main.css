@@ -225,16 +225,17 @@ body {
   .main-section {
     width: 90%;
   }
-  
-  
+
+
   .title .subTitle {
     font-size: clamp(1.5rem, 6vw, 3rem);
   }
+
   .title .stanleyTitle {
     font-size: clamp(3rem, 12vw, 6rem);
   }
 
-  .header-section button{
+  .header-section button {
     width: 150px;
   }
 
@@ -248,7 +249,7 @@ body {
   }
 
   .inputSearch {
-    font-size: 1rem;  
+    font-size: 1rem;
     padding: 1rem;
   }
 
@@ -260,8 +261,24 @@ body {
     font-size: 2em;
   }
 
+ .topListGroup {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
   .topListGroup h1 {
-    font-size: 1.2em;
+    width: 100%;
+    text-align: center;
+    margin-top: 0.5rem;
+    font-size: 2em;
+  }
+
+  .topListGroup input {
+    width: 100%;
+    margin-bottom: 0.5rem;
+    font-size: 1.3em;
   }
 
   .listBox {
@@ -276,7 +293,7 @@ body {
 /* Mobile */
 @media screen and (max-width: 480px) {
   .header-section {
-    width:90%;
+    width: 90%;
     margin-top: 5%;
     align-items: center;
     text-align: center;
@@ -286,16 +303,17 @@ body {
     width: 50%;
   }
 
-  .header-section button{
+  .header-section button {
     box-shadow: none;
-  }  
+  }
 
-  .title{
+  .title {
     margin-top: 5%;
     margin-bottom: 5%;
   }
 
-  .title .subTitle, .title .stanleyTitle {
+  .title .subTitle,
+  .title .stanleyTitle {
     font-size: clamp(1.5rem, 9vw, 5rem);
   }
 
@@ -309,7 +327,7 @@ body {
   }
 
 
-  .textColumn{
+  .textColumn {
     width: 50%;
   }
 
@@ -318,33 +336,62 @@ body {
     padding: 0.8rem;
   }
 
+  .topListGroup h1 {
+    width: 100%;
+
+    font-size: 2em;
+  }
+
   .navbox {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap:0;
+    gap: 0;
     margin-top: 0;
     box-shadow: black -8px 8px;
     border: 3px solid black;
   }
 
   .navbox button {
-    padding:0.2rem;
+    padding: 0.2rem;
     font-size: 5vw;
     width: 100%;
     box-shadow: none;
   }
 
-  .navbox button:active{
+  .navbox button:active {
     background-color: var(--color2);
     color: var(--color4);
     transform: none;
   }
 
+  .topListGroup {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .topListGroup h1 {
+    width: 100%;
+    text-align: center;
+    margin-top: 0.5rem;
+    font-size: 2em;
+  }
+
   .topListGroup input {
     width: 100%;
     margin-bottom: 0.5rem;
+    font-size: 1.3em;
+  }
+
+  .noResults {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 7vh;
+    font-size: 1.6em;
   }
 
 }

@@ -11,27 +11,27 @@
 -->
 
 <script setup>
-import { ref } from 'vue';
-import { userAuth } from '@/composables/userAuth'
-import {cookies} from '@/composables/cookies'
-import { userRegister } from '@/composables/userRegister';
+import { ref } from "vue";
+import { userAuth } from "@/composables/userAuth";
+import { cookies } from "@/composables/cookies";
+import { userRegister } from "@/composables/userRegister";
 
-const { auth, formState } = userAuth()
-const {signupOpen, signupState} = userRegister();
+const { auth, formState } = userAuth();
+const { signupOpen, signupState } = userRegister();
 
 function handleClose() {
-  formState()
+  formState();
 }
 
 // Form
-const email = ref('');
-const password = ref('');
+const email = ref("");
+const password = ref("");
 
 async function login() {
   try {
     const result = await auth(email.value, password.value);
     if (result) {
-      formState()
+      formState();
     }
   } catch (error) {
     console.error("Login failed:", error);
@@ -49,10 +49,15 @@ async function login() {
       <div class="form-container">
         <form onsubmit="return false">
           <label>Email</label>
-          <input type="text" placeholder="Email" v-model="email" required/>
+          <input type="text" placeholder="Email" v-model="email" required />
           <label>Password</label>
-          <input type="password" placeholder="Password" v-model="password" required/>
-          <input type="submit" value="Login" @click="login"/>
+          <input
+            type="password"
+            placeholder="Password"
+            v-model="password"
+            required
+          />
+          <input type="submit" value="Login" @click="login" />
         </form>
         <button @click="signupState()">New ? Create an account !</button>
       </div>
@@ -61,7 +66,7 @@ async function login() {
 </template>
 
 <style scoped>
-.popup-container{
+.popup-container {
   position: fixed;
   display: flex;
   justify-content: center;
@@ -93,7 +98,7 @@ async function login() {
   padding-right: 10px;
 
   font-size: 1.5em;
-  color:white;
+  color: white;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -104,7 +109,7 @@ async function login() {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background-color:rgb(241, 8, 8);
+  background-color: rgb(241, 8, 8);
   border: 3px solid black;
   display: flex;
   justify-content: center;
@@ -113,7 +118,7 @@ async function login() {
   transition: 0.1s all;
 }
 
-.header div:hover{
+.header div:hover {
   transform: scale(0.9);
   background-color: red;
 }
@@ -134,42 +139,50 @@ form {
   justify-content: center;
   align-items: center;
   margin-bottom: 20px;
+  gap: 10px;
+}
+
+.form-container button {
+  font-size: 1.5em;
 }
 
 input {
-  font-size: 15px;
+  font-size: 1.3em;
   width: 100%;
   padding: 10px;
   box-shadow: rgba(0, 0, 0, 0.9) -7px 7px;
   transition: all 0.1s;
   border: 0;
-  margin-bottom: 40px;
+  margin-bottom: 10px;
 }
 
-input:focus[type="text"], input:focus[type="password"] {
+input:focus[type="text"],
+input:focus[type="password"] {
   box-shadow: rgba(0, 0, 0, 0.9) 0 3px;
   transform: translateX(-7px) translateY(7px);
   outline: none;
 }
 
 input[type='submit'] {
-  width: 40%;
+  width: 60%;
   background-color: var(--color3);
   cursor: pointer;
+  margin-top: 15px;
 }
 
-input[type='submit']:hover {
+input[type="submit"]:hover {
   transform: translateX(-2px) translateY(2px);
   box-shadow: rgba(0, 0, 0, 0.9) -5px 5px;
 }
 
-input[type='submit']:active {
+input[type="submit"]:active {
   transform: translateX(-7px) translateY(7px);
   box-shadow: none !important;
 }
 
 label {
   width: 100%;
+  font-size: 1.5em;
 }
 
 button {
@@ -181,7 +194,7 @@ button {
   transition: all 0.2s;
 }
 
-button:hover{
+button:hover {
   border-bottom: 1px solid black;
 }
 
@@ -197,6 +210,39 @@ button:hover{
   100% {
     opacity: 1;
     transform: scale(1) translateY(0);
+  }
+}
+
+@media (max-width: 575px) {
+  .login-container {
+    width: 100%;
+    min-height: 350px;
+  }
+
+  .header {
+    font-size: 2em;
+  }
+
+  form {
+    width: 70%;
+  }
+
+  input {
+    font-size: 1.3em;
+    padding: 8px;
+  }
+
+  input[type="submit"] {
+    width: 50%;
+    font-size: 1.4em;
+  }
+
+  label {
+    font-size: 1.6em;
+  }
+
+  .form-container button {
+    font-size: 1.5em;
   }
 }
 </style>

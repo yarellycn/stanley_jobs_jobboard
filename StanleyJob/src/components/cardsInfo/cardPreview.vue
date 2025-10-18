@@ -56,85 +56,93 @@ const onApply = () => {
 .cardContainer {
   width: 90%;
   margin: 1em auto;
-  padding: 1em;
-  border: 7px solid #000;
+  padding: 1.5em;
+  border: 6px solid #000;
   box-shadow: -5px 5px 0px 1px #000;
-  border-radius: 0px;
+  border-radius: 0;
   background: #f5f5f5;
   transition: all 0.3s ease;
   cursor: pointer;
 }
 
-.cardInfo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
+/* --- HEADER --- */
+  .cardInfo {
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
 
 .jobTitle {
-  font-size: 1.8rem;
+  font-size: 2rem;
+  flex: 1;
 }
 
 .cardRightInfo {
-  word-wrap: 20%;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  align-items: center;
+    display: flex;
+    justify-content: flex-end;
+    gap:1.5em;
+    align-items: center;
+    flex: 1
 }
 
+.cardRightInfo a,
 .cardRightInfo p {
   text-align: center;
-  align-items: center;
-  width: 120px;
 }
 
-
-.cardRightInfo a{
-  text-align: center;
-  align-items: center;
-  width: 100px;
-}
-
+/* ===== btn =====  */
 .learnMore {
-  text-decoration: underline;
   text-decoration: none;
   color: var(--color1);
   cursor: pointer;
-  font-size: 1.3em;
-  transition:color 0.3s ease;
+  font-size: 1.6em;
+  transition: color 0.3s ease;
+}
+
+.learnMore:hover {
+  color: #ff4b4b;
 }
 
 .applybtn {
-    box-shadow: -5px 5px #000;
-    background-color: var(--color3);
-    padding: 0.4em 0.6em;
-    border-radius: 0;
-    text-align: center;
-    color: #000;
-    font-size: 1.2em;
-    transition: all 0.3s;
+  box-shadow: -5px 5px #000;
+  background-color: var(--color3);
+  padding: 0.2em 0.4em;
+  border-radius: 0;
+  color: #000;
+  font-size: 1.5em;
+  transition: all 0.3s;
 }
 
 .applybtn:hover {
- box-shadow: -3px 3px #000;
- transform: translate(-2px, 2px);
+  box-shadow: -3px 3px #000;
+  transform: translate(-2px, 2px);
 }
 
 .applybtn:active {
- box-shadow: none;
- transform: translate(-5px, 5px);
+  box-shadow: none;
+  transform: translate(-5px, 5px);
 }
 
 .company {
-  font-size: 2em;
+  font-size: 1.9em;
+  font-weight: 500;
+  color: #222;
+  word-break: break-word;
 }
 
+/* ==== DETAILS ==== */
 .cardDetails {
   margin-top: 1em;
   padding: 1em;
-  border-top: 1px solid #ccc;
+  border-top: 2px solid #ccc;
 }
 
+.cardDetails p {
+  font-size: 1.4em;
+  margin-bottom: 0.5em;
+}
+
+/* ==== ANIMATION ==== */
 .expand-enter-active,
 .expand-leave-active {
   transition: all 0.3s ease;
@@ -152,53 +160,129 @@ const onApply = () => {
   max-height: 600px;
 }
 
-.cardDetails p{
-    font-size: 1.7em;
-    margin-bottom: 0.5em;
+/* --- RESPONSIVE --- */
+
+/* Tablettes moyennes  */
+@media (max-width: 992px) {
+  .cardContainer {
+    padding: 0.8em;
   }
 
-@media (min-width: 576px) and (max-width: 767px){
+  .cardInfo {
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
 
   .jobTitle {
-    font-size: 1.5rem;
+    font-size: 1.8rem;
   }
+
   .company {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
   }
 
-  .learnMore {
-    font-size: 1.1em;
-  }
-
-  .cardDetails p{
-    font-size: 1.3em;
-    margin-bottom: 0.5em;
-  }
-}
-
-@media (max-width: 575px) {
-  .jobTitle {
-    width: 30%;
-    font-size: 1.3rem;
-  }
-  .company {
-    width: 50%;
-    font-size: 1.4rem;
-  }
-  .learnMore {
-    gap: 1em;
-    font-size: 1.2em;
-  }
   .applybtn {
-    font-size: 1em;
-    padding: 0.2em 0.2em;
+    font-size: 1.5em;
+    padding: 0.2em 0.6em;
   }
 
-  .cardDetails p{
-    font-size: 1.3em;
-    margin-bottom: 0.5em;
+  .learnMore {
+    font-size: 1.4em;
+  }
+
+  .cardRightInfo {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex: 1;
+    min-width: 180px;
   }
 }
 
+/* Tablette */
+@media (max-width: 768px) {
+  .cardContainer {
+    padding: 0.7em;
+  }
 
+  .cardInfo {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  }
+
+  .jobTitle {
+    font-size: 1.6rem;
+  }
+
+  .company {
+    font-size: 1.5rem;
+  }
+
+  .applybtn {
+    font-size: 1.4em;
+    padding: 0.2em 0.4em;
+  }
+
+  .learnMore {
+    font-size: 1.3em;
+  }
+
+  .cardRightInfo {
+    gap: 1em;
+  }
+}
+
+/* Téléphones */
+@media (max-width: 576px) {
+  .cardContainer {
+    width: 90%;
+    padding: 0.8em;
+    border-width: 5px;
+  }
+
+  .cardInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6em;
+    text-align: center;
+  }
+
+  .jobTitle {
+    font-size: 1.6rem;
+    width: 100%;
+  }
+
+  .learnMore {
+    order: 2;
+    font-size: 1.3em;
+    margin-top: 0.3em;
+  }
+
+  .cardRightInfo {
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6em;
+    width: 100%;
+  }
+
+  .applybtn {
+    width: 30%;
+    font-size: 1.3em;
+    padding: 0.2em;
+  }
+
+  .company {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  .cardDetails p {
+    font-size: 1.3em;
+  }
+}
 </style>

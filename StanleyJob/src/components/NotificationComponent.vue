@@ -37,13 +37,14 @@ import { useNotifications } from "@/composables/useNotifications"
 
 <style scoped>
   .notification{
-    min-height: 70px;
-    width: 250px;
+    min-height: 100px;
+    width: 350px;
     background-color: var(--color2);
     border: 2px solid black;
     box-shadow: black -5px 5px;
     transition: all 0.1s ease-in-out;
     margin-bottom: 10px;
+    font-size: 1.5em;
   }
 
   .notification:hover{
@@ -63,8 +64,8 @@ import { useNotifications } from "@/composables/useNotifications"
 
   .header div{
     background-color: red;
-    width: 10px;
-    height: 10px;
+    width: 15px;
+    height: 15px;
     border-radius: 50%;
     border: 1px solid black;
   }
@@ -75,5 +76,19 @@ import { useNotifications } from "@/composables/useNotifications"
 
   .message{
     padding: 2px;
+  }
+
+  @media (max-width: 575px) {
+  .notification{
+    min-height: 100px;
+    width: 250px;
+    background-color: var(--color2);
+    border: 2px solid black;
+    box-shadow: black -5px 5px;
+    transition: all 0.1s ease-in-out;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+  }
+
   }
 </style>

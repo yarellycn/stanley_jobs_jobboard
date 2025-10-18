@@ -288,6 +288,68 @@ app.post('/apply/:id', async (req, res) => {
   }
 });
 
+// Postuler de manière anonyme (sans être connecté)
+app.post('/apply/public/:id', async (req, res) => {
+  const { email, first_name, last_name } = req.body;
+  const adId = req.params.id;
+
+  if (!email || !first_name || !last_name) {
+    return res.status(400).json({ title: "Error", message: "All fields are required." });
+  }
+
+  let conn;
+  try {
+    conn = await pool.getConnection();
+
+    // Vérifier si l'utilisateur existe déjà
+    const existingUser = await conn.query('SELECT * FROM users WHERE email = ?', [email]);
+    
+    let userId;
+    
+    if (existingUser.length > 0) {
+      // L'utilisateur existe déjà
+      userId = existingUser[0].id;
+    } else {
+      // Créer un nouvel utilisateur sans mot de passe (compte temporaire)
+      const result = await conn.query(
+        'INSERT INTO users (first_name, last_name, email, password, role) VALUES (?, ?, ?, ?, ?)',
+        [first_name, last_name, email, '', 0]
+      );
+      userId = Number(result.insertId);
+    }
+
+    // Vérifier si l'application existe déjà
+    const existingApplication = await conn.query(
+      'SELECT * FROM applications WHERE user_id = ? AND advertisements_id = ?',
+      [userId, adId]
+    );
+
+    if (existingApplication.length > 0) {
+      return res.status(409).json({ 
+        title: "Already applied", 
+        message: "This email has already applied to this job." 
+      });
+    }
+
+    // Insérer la candidature
+    await conn.query(
+      'INSERT INTO applications (user_id, advertisements_id, application_date, statut) VALUES (?, ?, NOW(), 1)',
+      [userId, adId]
+    );
+
+    res.json({ 
+      title: "Applied", 
+      message: "Application submitted successfully." 
+    });
+
+  } catch (err) {
+    console.error('Error on public apply:', err);
+    res.status(500).json({ title: "Error", message: "Server error." });
+  } finally {
+    if (conn) conn.release();
+  }
+});
+
 // Démarrage du serveur Express
 app.listen(port, () => {
   console.log(`Serveur Express lancé sur http://localhost:${port}`);

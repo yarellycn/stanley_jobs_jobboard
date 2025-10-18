@@ -5,24 +5,38 @@ import Navbar from "@/components/navbar/navbarVue.vue";
 import LoginForm from "@/components/LoginForm.vue";
 import SignUpForm from "@/components/SignUpForm.vue";
 import AccountTest from "@/components/AccountTest.vue";
+import FormAnonApply from "@/components/formApply/formAnonApply.vue";
 
 import { userAuth } from "@/composables/userAuth";
+import { userRegister } from "@/composables/userRegister";
 import { useAccount } from "@/composables/useAccount";
 import { useSearch } from "@/composables/useSearch";
 import { useApplyJobs } from "@/composables/useApplyJobs";
 
 const { formOpen } = userAuth();
+const { signupOpen } = userRegister();
 const { showAccount } = useAccount();
 const { searchQuery, filteredJobs, stanley } = useSearch();
-const { applyToJob } = useApplyJobs();
+const { applyToJob, applyAnonymous, showAnonForm, currentJobId, closeAnonForm } = useApplyJobs();
+
+const handleAnonSubmit = ({ jobId, email, firstName, lastName }) => {
+  applyAnonymous(jobId, email, firstName, lastName);
+};
 </script>
 
 <template>
-  <SignUpForm v-if="signupOpen"/>
-  <LoginForm v-if="formOpen" />
-  <AccountTest v-if="showAccount" />
+  <div>
+    <SignUpForm v-if="signupOpen"/>
+    <LoginForm v-if="formOpen" />
+    <AccountTest v-if="showAccount" />
+    <FormAnonApply 
+      v-if="showAnonForm" 
+      :jobId="currentJobId"
+      @submit="handleAnonSubmit"
+      @close="closeAnonForm"
+    />
 
-  <div class="container">
+    <div class="container">
     <div class="header-section">
       <div class="searchDiv">
         <div class="textColumn">
@@ -63,6 +77,7 @@ const { applyToJob } = useApplyJobs();
 
         <p v-else class="noResults">No results found</p>
       </div>
+    </div>
     </div>
   </div>
 </template>
