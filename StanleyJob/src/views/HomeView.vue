@@ -4,17 +4,17 @@ import CardInfo from "@/components/cardsInfo/cardPreview.vue";
 import Navbar from "@/components/navbar/navbarVue.vue";
 import LoginForm from "@/components/LoginForm.vue";
 import SignUpForm from "@/components/SignUpForm.vue";
-import AccountTest from "@/components/AccountTest.vue";
+import MyAccount from "../components/MyAccount.vue";
 import FormAnonApply from "@/components/formApply/formAnonApply.vue";
 
 import { userAuth } from "@/composables/userAuth";
-import { userRegister } from "@/composables/userRegister";
+import {userAPI} from "@/composables/userAPI";
 import { useAccount } from "@/composables/useAccount";
 import { useSearch } from "@/composables/useSearch";
 import { useApplyJobs } from "@/composables/useApplyJobs";
 
+const { signupOpen } = userAPI();
 const { formOpen } = userAuth();
-const { signupOpen } = userRegister();
 const { showAccount } = useAccount();
 const { searchQuery, filteredJobs, stanley } = useSearch();
 const { applyToJob, applyAnonymous, showAnonForm, currentJobId, closeAnonForm } = useApplyJobs();
@@ -28,7 +28,7 @@ const handleAnonSubmit = ({ jobId, email, firstName, lastName }) => {
   <div>
     <SignUpForm v-if="signupOpen"/>
     <LoginForm v-if="formOpen" />
-    <AccountTest v-if="showAccount" />
+    <MyAccount v-if="showAccount" />
     <FormAnonApply 
       v-if="showAnonForm" 
       :jobId="currentJobId"

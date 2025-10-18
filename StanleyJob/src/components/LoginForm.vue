@@ -14,10 +14,10 @@
 import { ref } from "vue";
 import { userAuth } from "@/composables/userAuth";
 import { cookies } from "@/composables/cookies";
-import { userRegister } from "@/composables/userRegister";
+import {userAPI} from "@/composables/userAPI.js";
 
 const { auth, formState } = userAuth();
-const { signupOpen, signupState } = userRegister();
+const { signupOpen, signupState } = userAPI();
 
 function handleClose() {
   formState();

@@ -1,7 +1,9 @@
 <script setup>    //setup: Executes before the HTML is displayed.
 import { reactive } from "vue";   //reactive : Creates an object whose changes are automatically tracked. Ex: if formData.lastname changes, Vue will update the info on the HTML.
-import { register } from "@/composables/userAPI"
 import { useNotifications } from "@/composables/useNotifications.js"
+
+
+const { register, signupOpen, signupState } = userAPI();
 const { add } = useNotifications()
 
 const emit = defineEmits(['close'])   //defineEmits: Function that declares which events your component can emit to its parent.

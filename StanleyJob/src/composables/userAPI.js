@@ -1,24 +1,36 @@
+// src/composables/userAPI.js
 import { ref } from "vue";
-import UserAPI from "@/api/user.js"
+import UserAPI from "@/api/user.js";
 
-export async function register(user){
+export function userAPI() {
+  const signupOpen = ref(false);
+
+  function signupState() {
+    signupOpen.value = !signupOpen.value;
+  }
+
+  async function register(user) {
     try {
-        const result = await UserAPI.register(user)  // data est un tableau
-        return result;
+      const result = await UserAPI.register(user);
+      return result;
     } catch (e) {
-    // return {type:"Error", message: "Error:", e};
-        console.log(e)
+      console.log(e);
     }
-}
+  }
 
-export async function update(id, user){
+  async function update(id, user) {
     try {
-        const result = await UserAPI.update(id, user)  // data est un tableau
-        return result;
+      const result = await UserAPI.update(id, user);
+      return result;
     } catch (e) {
-        // return {type:"Error", message: "Error:", e};
-        console.log(e)
+      console.log(e);
     }
-}
+  }
 
-export default { register, update }
+  return {
+    register,
+    update,
+    signupOpen,
+    signupState
+  };
+}

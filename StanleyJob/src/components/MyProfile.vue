@@ -1,10 +1,11 @@
 <script setup>
 import { ref, defineModel, onMounted } from "vue";
 import { cookies } from '@/composables/cookies';
-import { update } from "@/composables/userAPI";
-import moment from "moment"
+import { userAPI } from "@/composables/userAPI.js";
+import moment from "moment";
 
 const { getUserData } = cookies();
+const { update } = userAPI(); // ✅ récupère la fonction update
 
 const user = defineModel({
     type: Object,
@@ -19,10 +20,8 @@ const user = defineModel({
 
 onMounted(() => {
     const data = getUserData()
-    console.log(data)
     user.value = data
-    const birthdate = moment(user.value.birthdate).format("YYYY-MM-DD")
-    user.value.birthdate = birthdate
+    user.value.birthdate = moment(user.value.birthdate).format("YYYY-MM-DD")
 })
 
 const isEditing = ref(false)
@@ -38,7 +37,6 @@ function toggleChangePassword(){
 async function updateUser(){
     await update(user.value.id, user.value)
 }
-
 </script>
 
 <template>
@@ -89,7 +87,7 @@ async function updateUser(){
     </div>
 </template>
 
-<style>
+<style scoped>
 .profile-container{
     height: 100%;
     display: flex;
@@ -142,4 +140,53 @@ img{
 label {
   width: 100%;
 }
+
+/* =============== FORM ================ */
+form {
+  font-size: 19px;
+  height: 90%;
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+input, .mainbutton {
+  font-size: 15px;
+  padding: 10px;
+  box-shadow: rgba(0, 0, 0, 0.9) -7px 7px;
+  transition: all 0.1s;
+  border: 0;
+  margin-bottom: 25px;
+}
+
+input[type="text"], input[type="email"], input[type="date"], input[type="password"]{
+  width: 100%
+}
+
+input:focus[type="text"], input:focus[type="email"], input:focus[type="date"], input:focus[type="password"]{
+  box-shadow: rgba(0, 0, 0, 0.9) 0 3px;
+  transform: translateX(-7px) translateY(7px);
+  outline: none;
+}
+
+/* =========== SUBMIT BUTTON =========== */
+input[type='submit'], .mainbutton {
+  width: 40%;
+  background-color: var(--color3);
+  cursor: pointer;
+  font-size: 18px;
+}
+
+input[type='submit']:hover, .mainbutton:hover {
+  transform: translateX(-2px) translateY(2px);
+  box-shadow: rgba(0, 0, 0, 0.9) -5px 5px;
+}
+
+input[type='submit']:active, .mainbutton:active {
+  transform: translateX(-7px) translateY(7px);
+  box-shadow: none !important;
+}
+
 </style>
