@@ -1,6 +1,7 @@
 @font-face {
   font-family: 'LeagueGothic';
   src: url('@/assets/fonts/LeagueGothic.ttf');
+  font-display: swap;
 }
 
 /* color palette */
