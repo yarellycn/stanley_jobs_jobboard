@@ -142,7 +142,7 @@ async function submitForm(){
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: 100vh;
+  height: 90vh;
   z-index: 9999;
   background-color: rgba(0, 0, 0, 0);
 }
@@ -166,8 +166,7 @@ async function submitForm(){
   width: 100%;
   padding-left: 10px;
   padding-right: 10px;
-
-  font-size: 1.5em;
+  font-size: 2em;
   color:white;
   display: flex;
   align-items: center;
@@ -213,7 +212,7 @@ form {
 }
 
 input {
-  font-size: 15px;
+  font-size: 18px;
   width: 100%;
   padding: 7px;
   box-shadow: rgba(0, 0, 0, 0.9) -7px 7px;
@@ -231,6 +230,7 @@ input[type='submit'] {
   width: 40%;
   background-color: var(--color3);
   cursor: pointer;
+  margin-top: 1.5em;
 }
 
 input[type='submit']:hover {
@@ -245,6 +245,7 @@ input[type='submit']:active {
 
 label {
   width: 100%;
+  font-size: 1.5em;
 }
 
 button {
@@ -273,5 +274,47 @@ button:hover{
     opacity: 1;
     transform: scale(1) translateY(0);
   }
+}
+
+@media (max-width: 575px) {
+  .login-container {
+    width: 100%;
+    min-height: 350px;
+    height: 80vh;
+  }
+
+  .header {
+    font-size: 2em;
+  }
+
+  form {
+    width: 70%;
+  }
+
+  input {
+    font-size: 1.3em;
+    padding: 8px;
+  }
+
+  input[type="submit"] {
+    width: 50%;
+    font-size: 1.4em;
+  }
+
+  label {
+    font-size: 1.6em;
+  }
+
+  .form-container button {
+    font-size: 1.5em;
+  }
+
+  input[type='submit'] {
+  width: 30%;
+  font-size: 1.3em;
+  background-color: var(--color3);
+  cursor: pointer;
+  margin-top: 18px;
+}
 }
 </style>

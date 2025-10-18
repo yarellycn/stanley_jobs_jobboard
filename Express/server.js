@@ -251,8 +251,6 @@ app.get("/protected", (req, res) => {
 
 app.post('/apply/:id', async (req, res) => {
   const token = req.cookies.token;
-  // si pas connecté renvoi erreur (a patch en affichant un form pour postuler malgré pas connecté)
-  if (!token) return res.status(401).json({ title: "You must be logged in" });
 
   let conn;
   try {
@@ -301,16 +299,16 @@ app.post('/apply/public/:id', async (req, res) => {
   try {
     conn = await pool.getConnection();
 
-    // Vérifier si l'utilisateur existe déjà
+    // check if user exist
     const existingUser = await conn.query('SELECT * FROM users WHERE email = ?', [email]);
     
     let userId;
     
     if (existingUser.length > 0) {
-      // L'utilisateur existe déjà
+      // already exist
       userId = existingUser[0].id;
     } else {
-      // Créer un nouvel utilisateur sans mot de passe (compte temporaire)
+      // new user without password
       const result = await conn.query(
         'INSERT INTO users (first_name, last_name, email, password, role) VALUES (?, ?, ?, ?, ?)',
         [first_name, last_name, email, '', 0]
@@ -331,7 +329,7 @@ app.post('/apply/public/:id', async (req, res) => {
       });
     }
 
-    // Insérer la candidature
+    // insert application
     await conn.query(
       'INSERT INTO applications (user_id, advertisements_id, application_date, statut) VALUES (?, ?, NOW(), 1)',
       [userId, adId]

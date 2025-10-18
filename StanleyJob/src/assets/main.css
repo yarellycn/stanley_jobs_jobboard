@@ -214,6 +214,14 @@ body {
   margin: 0 1em;
 }
 
+.noResults {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 7vh;
+  font-size: 1.6em;
+}
+
 /* ========== MEDIA QUERIES ========== */
 
 /* Tablet */
@@ -261,7 +269,7 @@ body {
     font-size: 2em;
   }
 
- .topListGroup {
+  .topListGroup {
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -287,6 +295,14 @@ body {
 
   .listGroup {
     max-height: 100%;
+  }
+
+  .noResults {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 7vh;
+    font-size: 1.6em;
   }
 }
 
