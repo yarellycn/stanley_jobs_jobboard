@@ -30,7 +30,7 @@ export function cookies(){
     if(logged.value){
       const userCookie = getCookie("user");
       const userInfo = jsonParse(userCookie);
-      return userInfo[item];
+      return item ? userInfo[item] : userInfo
     } else {
       return false;
     }

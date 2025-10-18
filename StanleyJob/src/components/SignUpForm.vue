@@ -1,22 +1,13 @@
-<!--
-  Button to call the SignUp form.
-    <button @click="showSignUp = true">Click me to toggle modal</button>
-
-  Call the SignUp form.
-    <SignUpPage v-if="showSignUp" @close="showSignUp = false" />
-
-  Script of the parent.
-    const showSignUp = ref(false)
--->
-
 <script setup>    //setup: Executes before the HTML is displayed.
 import { reactive } from "vue";   //reactive : Creates an object whose changes are automatically tracked. Ex: if formData.lastname changes, Vue will update the info on the HTML.
-import { userRegister } from "@/composables/userRegister.js"
-import {useNotifications} from "@/composables/useNotifications.js"
+import { register } from "@/composables/userAPI"
+import { useNotifications } from "@/composables/useNotifications.js"
+const { add } = useNotifications()
 
-
-const {register, signupState} = userRegister()
-const {add} = useNotifications();
+const emit = defineEmits(['close'])   //defineEmits: Function that declares which events your component can emit to its parent.
+function handleClose() {
+  emit('close')                       //Sends the event "close" to the parent
+}
 
 const formData = reactive({
   lastname: "",
@@ -25,7 +16,7 @@ const formData = reactive({
   birthdate: "",
   password: "",
   confirmPassword: "",
-})
+});
 
 const errors = reactive({
   lastname: "",
@@ -94,8 +85,9 @@ const validateForm = () => {
 
 async function submitForm(){
   if (validateForm()) {
-    await register(formData.lastname, formData.firstname, formData.email, formData.birthdate, formData.password, formData.confirmPassword)
+    await register(formData)
   } else {
+    add({title:"Error", message: Object.values(errors)});
     console.log("erreur")
   }
 }
@@ -316,5 +308,33 @@ button:hover{
   cursor: pointer;
   margin-top: 18px;
 }
+}
+
+@media (max-width: 767px) {
+  form {
+    font-size: 17px;
+  }
+
+  input {
+    padding: 7.5px;
+    margin-bottom: 17px;
+  }
+
+  input[type='submit'] {
+    margin-bottom: 10px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px){
+  input {
+    margin-bottom: 18px;
+    padding-bottom: 5px;
+  }
+}
+
+@media (min-width: 1024px) {
+  input {
+    margin-bottom: 15px;
+  }
 }
 </style>

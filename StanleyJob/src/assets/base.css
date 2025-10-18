@@ -10,7 +10,6 @@
   --color2: #f0f0f0;
   --color3: #f2ff00;
   --color4: #000000;
-
 }
 
 *,
@@ -25,7 +24,7 @@
 
 body {
   min-height: 100vh;
-  background-image: url('@/assets/back.png');
-  background-size:cover;
+  background-image: url('@/assets/background.png');
+  background-size: cover;
   background-position: center;
 }
