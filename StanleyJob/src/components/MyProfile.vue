@@ -43,7 +43,7 @@ async function updateUser(){
     <div class="profile-container" v-if="!changePassword">
         <div class="profileheader">
             <p class="subtitle">My Profile</p>
-            <button @click="toggleEdit">
+            <button @click="toggleEdit" class="editBtn">
                 <img src="../assets/edit.png" v-if="!isEditing"></img>
                 <img src="../assets/close.png" v-else></img>
             </button>
@@ -189,4 +189,8 @@ input[type='submit']:active, .mainbutton:active {
   box-shadow: none !important;
 }
 
+.editBtn{
+    background-color: transparent;
+    border: none;
+}
 </style>

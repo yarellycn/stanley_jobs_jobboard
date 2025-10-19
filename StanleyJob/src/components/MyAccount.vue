@@ -26,10 +26,10 @@ function handleClose(){
       <div class="footer-container">
         <nav class="navfooter">
           <ul>
-            <li>
+            <li class="first-btn">
               <a href="#" @click="currentComponent = MyProfile">My profile</a>
             </li>
-            <li>
+            <li class="second-btn">
               <a href="#" @click="currentComponent = MyApplications">My applications</a>
             </li>
           </ul>
@@ -128,10 +128,6 @@ function handleClose(){
   height: 60%;
   display: flex;
   justify-content: center;
-  background-color: var(--color2);
-  box-shadow: -5px 5px 0px 1px #000;
-  border: 2px solid #000;
-  border-radius: 0.5em;
 }
 
 .navfooter ul {
@@ -157,6 +153,35 @@ function handleClose(){
 .navfooter li {
   flex: 1;
   transition: all 0.3s;
+  background-color: var(--color2);
+  border-top: 2px solid black;
+  border-bottom: 2px solid black;
+  box-shadow: #000 -5px 5px;
+}
+
+.first-btn{
+  border-right: 1px solid black;
+  border-left: 2px solid black;
+  border-top-left-radius: 0.5em;
+  border-bottom-left-radius: 0.5em;
+  z-index: 999;
+}
+
+.second-btn{
+  border-left: 1px solid black;
+  border-right: 2px solid black;
+  border-top-right-radius: 0.5em;
+  border-bottom-right-radius: 0.5em;
+}
+
+.navfooter li:hover{
+  transform: translateX(-2px) translateY(2px);
+  box-shadow: #000 -3px 3px;
+}
+
+.navfooter li:active{
+  transform: translateX(-5px) translateY(5px);
+  box-shadow: none;
 }
 
 .navfooter a {
@@ -168,10 +193,6 @@ function handleClose(){
   height: 100%;
 }
 
-.navfooter li:hover {
-  box-shadow: 2px 2px 0px var(#000);
-  transform: translate(-2px, -2px);
-}
 
 
 @media (max-width: 767px) {
