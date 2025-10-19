@@ -1,15 +1,3 @@
-<!-- eslint-disable no-unused-vars -->
-<!--
-  Button to call the Login form.
-    <button @click="showLogin = true">Click me to toggle modal</button>
-
-  Call the Login form.
-    <LoginPage v-if="showLogin" @close="showLogin = false" />
-
-  Script of the parent.
-      const showLogin = ref(false)
--->
-
 <script setup>
 import { ref } from "vue";
 import { userAuth } from "@/composables/userAuth";
@@ -17,7 +5,7 @@ import { cookies } from "@/composables/cookies";
 import {userAPI} from "@/composables/userAPI.js";
 
 const { auth, formState } = userAuth();
-const { signupOpen, signupState } = userAPI();
+const { signupState } = userAPI();
 
 function handleClose() {
   formState();

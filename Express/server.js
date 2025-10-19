@@ -19,7 +19,7 @@ app.use(cors({
 }), cookieParser());
 
 // Pour lire du json
-app.use(express.json())
+app.use(express.json(), cookieParser());
 
 // Création du pool de connexions
 // Ici en local
@@ -103,10 +103,33 @@ app.put('/user', async (req, res) => {
   try {
     conn = await pool.getConnection()
     const result = await conn.query(`UPDATE users SET first_name = ?, last_name = ?, email = ?, birthdate = ? WHERE id = ?;`,[first_name, last_name, email, birthdate, id])
-    res.status(200);
+
+    res.clearCookie("user");
+
+    
+    // Set user info cookie
+    const userInfo = {
+      id: id,
+      email: email,
+      first_name: first_name,
+      last_name: last_name,
+      birthdate: birthdate,
+    };
+
+    res.cookie('user', JSON.stringify(userInfo), {
+      httpOnly: false,
+      secure: true,
+      sameSite: 'Strict',
+      overwrite: true,
+      maxAge: 7 * 24 * 60 * 60 * 1000
+    });
+
+    res.json({title:"Updated", message: "Account succesfully updated."});
+    
   } catch (err) {
     console.error(err)
-    res.status(500).send('Erreur serveur')
+    res.json({title:"Error", message: "Your account couldn't be updated."});
+    
   } finally {
     if (conn) conn.release()
   }

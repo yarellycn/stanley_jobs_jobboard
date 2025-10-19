@@ -21,13 +21,13 @@ const { state } = useNotifications()
 
 <style scoped>
 .notifications-container {
-  height: 100vh;
   position: fixed;
   bottom: 20px;
   right: 20px;
   display: flex;
   flex-direction: column-reverse;
   z-index: 99999;
+  height: fit-content;
 }
 
 .fade-enter-active, .fade-leave-active {

@@ -1,26 +1,12 @@
 <script setup>    //setup: Executes before the HTML is displayed.
 import { reactive } from "vue";   //reactive : Creates an object whose changes are automatically tracked. Ex: if formData.lastname changes, Vue will update the info on the HTML.
 import { useNotifications } from "@/composables/useNotifications.js"
-
+import {userAPI} from "@/composables/userAPI.js";
 
 const { register, signupOpen, signupState } = userAPI();
 const { add } = useNotifications()
 
-const emit = defineEmits(['close'])   //defineEmits: Function that declares which events your component can emit to its parent.
-function handleClose() {
-  emit('close')                       //Sends the event "close" to the parent
-}
-
 const formData = reactive({
-  lastname: "",
-  firstname: "",
-  email: "",
-  birthdate: "",
-  password: "",
-  confirmPassword: "",
-});
-
-const errors = reactive({
   lastname: "",
   firstname: "",
   email: "",
@@ -32,13 +18,9 @@ const errors = reactive({
 const validateForm = () => {
   let isValid = true;
 
-  // Reset all errors first
-  for (const key in errors) errors[key] = "";
-
   // Lastname
   if (!formData.lastname.trim()) {
     add({title: "Error", message: "Please enter a last name"})
-
     isValid = false;
   }
 
@@ -74,8 +56,7 @@ const validateForm = () => {
 
   // Confirm password
   if (!formData.confirmPassword) {
-    errors.confirmPassword = "Veuillez confirmer le mot de passe.";
-    add({title: "Error", message: "Please, confirm the password."})
+    add({title: "Error", message: "Please confirm the password."})
     isValid = false;
   } else if (formData.confirmPassword !== formData.password) {
     add({title: "Error", message: "The passwords are not the same."})
@@ -88,9 +69,6 @@ const validateForm = () => {
 async function submitForm(){
   if (validateForm()) {
     await register(formData)
-  } else {
-    add({title:"Error", message: Object.values(errors)});
-    console.log("erreur")
   }
 }
 </script>
@@ -100,7 +78,7 @@ async function submitForm(){
     <div class="login-container">
       <div class="header">
         Inscription
-        <div @click="signupState"></div>
+        <div @click="signupOpen=false"></div>
       </div>
 
       <form @submit.prevent="submitForm">

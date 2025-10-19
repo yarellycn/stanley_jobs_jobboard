@@ -1,18 +1,26 @@
 // src/composables/userAPI.js
 import { ref } from "vue";
 import UserAPI from "@/api/user.js";
+import { useNotifications } from '@/composables/useNotifications.js'
+import { userAuth } from "@/composables/userAuth";
+
+
+const {formOpen} = userAuth();
+const {add} = useNotifications();
+
+const signupOpen = ref(false);
 
 export function userAPI() {
-  const signupOpen = ref(false);
 
   function signupState() {
-    signupOpen.value = !signupOpen.value;
+    signupOpen.value = true;
+    formOpen.value = false;
   }
 
   async function register(user) {
     try {
       const result = await UserAPI.register(user);
-      return result;
+      add(result);
     } catch (e) {
       console.log(e);
     }
@@ -21,16 +29,11 @@ export function userAPI() {
   async function update(id, user) {
     try {
       const result = await UserAPI.update(id, user);
-      return result;
+      add(result);
     } catch (e) {
       console.log(e);
     }
   }
 
-  return {
-    register,
-    update,
-    signupOpen,
-    signupState
-  };
+  return { register,update, signupOpen, signupState};
 }

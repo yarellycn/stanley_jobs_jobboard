@@ -32,12 +32,10 @@ export async function update(id, user) {
     const result = await axios.put(`${BASE_URL}/user`, {
       id,
       ...user
-    })
-    console.log(result.data);
+    },  {withCredentials: true})
     return result.data;
   } catch (error) {
-    console.error('Erreur API login:', error)
-    throw error
+    return {title: "Error", message: "Server error"};
   }
 }
 
