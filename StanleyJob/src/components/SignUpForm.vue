@@ -1,9 +1,11 @@
 <script setup>    //setup: Executes before the HTML is displayed.
 import { reactive } from "vue";   //reactive : Creates an object whose changes are automatically tracked. Ex: if formData.lastname changes, Vue will update the info on the HTML.
 import { useNotifications } from "@/composables/useNotifications.js"
-import {register, signupState} from "@/composables/userAPI.js";
+import {register, signupOpen} from "@/composables/userAPI.js";
+import { userAuth } from "@/composables/userAuth.js";
 
 const { add } = useNotifications()
+const { auth } = userAuth()
 
 const formData = reactive({
   lastname: "",
@@ -67,8 +69,17 @@ const validateForm = () => {
 
 async function submitForm(){
   if (validateForm()) {
-    await register(formData)
+    const res = await register(formData)
+    if (res.success){
+      signupOpen.value = false
+      auth(formData.email, formData.password)
+    }
+    add(res.notif)
   }
+}
+
+function handleClose(){
+  signupOpen.value = false
 }
 </script>
 
@@ -77,8 +88,7 @@ async function submitForm(){
   <div class="login-container">
       <div class="header">
         CREATE A NEW ACCOUNT
-        <!-- <div @click="signupOpen=false"></div> -->
-        <div class="red-button" @click="signupState"></div>
+        <div class="red-button" @click="handleClose"></div>
       </div>
       <form class="form-popup" @submit.prevent="submitForm">
         <label>Last name:</label>
@@ -112,7 +122,7 @@ async function submitForm(){
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: 90vh;
+  height: 100%;
   z-index: 9999;
   background-color: rgba(0, 0, 0, 0);
 }

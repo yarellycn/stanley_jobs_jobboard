@@ -157,8 +157,8 @@ async function deleteAccountConf(){
         <div class="profileheader">
             <p class="subtitle">My Profile</p>
             <button @click="toggleEdit" class="editBtn">
-                <img src="../assets/edit.png" v-if="!isEditing"></img>
-                <img src="../assets/close.png" v-else></img>
+                <img src="../assets/edit.png" class="icon" v-if="!isEditing"></img>
+                <img src="../assets/close.png" class="icon" v-else></img>
             </button>
         </div>
         <form class="form-popup" id="showProfile" @submit.prevent="submitUserForm">

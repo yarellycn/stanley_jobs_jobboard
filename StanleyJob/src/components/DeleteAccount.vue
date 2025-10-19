@@ -17,7 +17,7 @@ function handleClose(){
 async function confirmDeleteAccount(){
     const res = await deleteAccount();
     if (res.success) {
-        // showDeleteAccountConfirmation.value = false;
+        showDeleteAccountConfirmation.value = false;
         showAccount.value = false;
         userLogout();
     }

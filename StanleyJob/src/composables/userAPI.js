@@ -20,7 +20,7 @@ export function signupState() {
 export async function register(user) {
   try {
     const result = await UserAPI.register(user);
-    add(result);
+    return result
   } catch (e) {
     console.log(e);
   }

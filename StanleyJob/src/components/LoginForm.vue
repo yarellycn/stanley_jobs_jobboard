@@ -135,8 +135,6 @@ async function login() {
 
 input {
   font-size: 1.3em;
-/* .input-login {
-  font-size: 15px; */
   width: 100%;
   padding: 10px;
   box-shadow: rgba(0, 0, 0, 0.9) -7px 7px;
@@ -181,6 +179,7 @@ label {
   border-bottom: 1px solid var(--color2);
   cursor: pointer;
   transition: all 0.2s;
+  margin-top: 15px;
 }
 
 button:hover {

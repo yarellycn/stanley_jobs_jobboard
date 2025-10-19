@@ -22,7 +22,7 @@ export async function register(user) {
     return result.data;
   } catch (error) {
     console.error('Erreur API signup:', error)
-    throw error
+    return {title: "Error", message: "Server error"};
   }
 }
 

@@ -85,11 +85,19 @@ app.post('/signup', async (req, res) => {
   let conn
   try {
     conn = await pool.getConnection()
-    const result = await conn.query(`INSERT INTO users (first_name, last_name, email, password, birthdate, role) VALUES (?, ?, ?, ?, ?, ?);`,[first_name, last_name, email, hashedPassword, birthdate, role])
-    res.status(200);
+
+    const rows = await conn.query('SELECT * FROM users WHERE email = ?;', [email]);
+
+    if (rows.length === 0) {
+      const result = await conn.query(`INSERT INTO users (first_name, last_name, email, password, birthdate, role) VALUES (?, ?, ?, ?, ?, ?);`,[first_name, last_name, email, hashedPassword, birthdate, role])
+      res.status(200).json({success: true, notif: {title: "Success", message: "Account created"}});
+    } else{
+      res.json({success: false, notif: {title:"Error", message: "Email already used."}});
+      res.end();
+    }
   } catch (err) {
     console.error(err)
-    res.status(500).send('Erreur serveur')
+    res.status(200).json({success: false, notif: {title: "Error", message: "Server error"}});
   } finally {
     if (conn) conn.release()
   }
