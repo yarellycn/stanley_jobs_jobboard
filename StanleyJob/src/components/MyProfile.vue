@@ -1,9 +1,10 @@
 <script setup>
 import { ref, reactive, defineModel, onMounted } from "vue";
 import { cookies } from '@/composables/cookies';
-import { updateUser, updatePassword } from "@/composables/userAPI.js";
-import { useNotifications } from "@/composables/useNotifications.js"
-import moment from "moment"
+import moment from "moment";
+import { updateUser, updatePassword, showDeleteAccountConfirmation } from "@/composables/userAPI.js";
+import { useNotifications } from "@/composables/useNotifications.js";
+import DeleteAccount from "@/components/DeleteAccount.vue";
 
 const {add} = useNotifications();
 const { getUserData } = cookies();
@@ -78,28 +79,25 @@ const validatePasswordForm = () => {
     let isValid = true;
 
     // Current password
-    if (!model.value.user.current_password) {
-    add({title: "Error", message: "Please enter your current password."})
-    isValid = false;
-//   } else if (model.value.user.password.length < 8) {
-//     add({title: "Error", message: "The password must be at least 8 characters long."})
-//     isValid = false;
+    if (!model.value.password.current_password) {
+        add({title: "Error", message: "Please enter your current password."})
+        isValid = false;
     }
 
     //New password
-    if (!model.value.user.new_password) {
+    if (!model.value.password.new_password) {
         add({title: "Error", message: "Please enter a new password."})
         isValid = false;
-    } else if (model.value.user.new_password.length < 8) {
+    } else if (model.value.password.new_password.length < 8) {
         add({title: "Error", message: "The password must be at least 8 characters long."})
         isValid = false;
     }
 
   // Confirm password
-    if (!model.value.user.confirm_new_password) {
+    if (!model.value.password.confirm_new_password) {
         add({title: "Error", message: "Please, confirm the password."})
         isValid = false;
-    } else if (model.value.user.confirm_new_password !== model.value.user.new_password) {
+    } else if (model.value.password.confirm_new_password !== model.value.password.new_password) {
         add({title: "Error", message: "The passwords are not the same."})
         isValid = false;
     }
@@ -129,16 +127,32 @@ async function submitUserForm() {
 
 async function submitPassword() {
     if (validatePasswordForm()) {
+        console.log(model.value.password)
         const res = await updatePassword(model.value.password)
         if (res.success) {
             isChangingPassword.value = false;
-            add({title: "Success", message: "Your password has been modified."})
+            model.value = {
+                ...model.value,
+                password: {
+                    current_password: "",
+                    new_password: "",
+                    confirm_new_password: ""
+                }
+            }
         }
+        add(res.notif)
     }
+}
+
+async function deleteAccountConf(){
+    showDeleteAccountConfirmation.value = true
 }
 </script>
 
 <template>
+    <div>
+        <DeleteAccount v-if="showDeleteAccountConfirmation"/>
+    </div>
     <div class="profile-container" v-if="!isChangingPassword">
         <div class="profileheader">
             <p class="subtitle">My Profile</p>
@@ -160,8 +174,11 @@ async function submitPassword() {
             <label>Date of birth:</label>
             <input :disabled="!isEditing" type="date" v-model="model.user.birthdate"/>
 
-            <button class="mainbutton" v-if="!isEditing" @click="toggleChangePassword">Change password</button>
-            <input type="submit" v-else value="Submit"/>
+            <div class="button-container">
+                <button class="mainbutton" v-if="!isEditing" @click="toggleChangePassword">Change password</button>
+                <button class="mainbutton deleteaction" type="button" v-if="!isEditing" @click="deleteAccountConf">Delete Account</button>
+                <input type="submit" v-if="isEditing" value="Submit"/>
+            </div>
         </form>
     </div>
     <div class="profile-container" v-else>
@@ -230,10 +247,20 @@ async function submitPassword() {
     cursor: pointer;
 }
 
+.button-container{
+    width: 80%;
+    display: flex;
+    justify-content: space-around;
+}
+
 .mainbutton{
     height: 42px;
     margin-bottom: 25px;
     border: none;
+}
+
+.deleteaction{
+    background-color: rgb(213, 63, 63) !important;
 }
 
 label {

@@ -6,7 +6,7 @@ import { ref } from "vue";
 import { useAccount } from "../composables/useAccount";
 
 const currentComponent = ref(MyProfile);
-const { accountState } =useAccount();
+const { accountState } = useAccount();
 
 function handleClose(){
   accountState();

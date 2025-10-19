@@ -144,14 +144,14 @@ app.put('/user', async (req, res) => {
 })
 
 //Edit password
-app.post('/user/password', async (req, res) => {
-  const { password, new_password } = req.body;
+app.put('/user/password', async (req, res) => {
+  const { current_password, new_password } = req.body;
   const token = req.cookies.token;
 
-  console.log("Change password attempt with password:", password)
+  console.log("Change password attempt with password:", current_password)
 
     // si pas connecté renvoi erreur
-  if (!token) return res.status(401).json({ title: "You must be logged in" });
+  if (!token) return res.status(401).json({success: false, notif: { title: "You must be logged in" }});
 
   let conn;
   try {
@@ -159,26 +159,25 @@ app.post('/user/password', async (req, res) => {
     const userId = decoded.id;
     conn = await pool.getConnection();
 
-    // Retrieve user by email
+    // Retrieve user by id
     const rows = await conn.query('SELECT * FROM users WHERE id = ?;', [userId]);
 
     if (rows.length === 0) {
       console.log('User not found');
-      res.json({title:"Error", message: "User not found."});
+      res.json({success: false, notif: {title:"Error", message: "User not found."}});
       res.end();
     } else{
 
       const user = rows[0];
   
       // Compare hashed password
-      const arePasswordsSame = await bcrypt.compare(password, user.password);
+      const arePasswordsSame = await bcrypt.compare(current_password, user.password);
       if (!arePasswordsSame) {
         console.log('Passwords do not match! Authentication failed.');
-        res.json({title:"Error", message: "Wrong password."});
+        res.json({success: false, notif: {title:"Error", message: "Wrong password."}});
         res.end()
       } else{
 
-        //TODO: ici, sauvegarder le nouveau mot de passe dans la DB
         const saltRounds = 10;          //How many times the hashing will be executed
         const hashedPassword = await bcrypt.hash(new_password, saltRounds)          //Hash the password
         const result = await conn.query(`UPDATE users SET password = ? WHERE id = ?;`,
@@ -187,17 +186,51 @@ app.post('/user/password', async (req, res) => {
          console.log(result);
 
         //Conexion success
-        res.json({title:"Success", message: "Succesfully modified password."});
+        res.json({success: true, notif: {title:"Success", message: "Your password has been modified."}});
         res.end()
       }
     }
 
   } catch (err) {
     console.error('Server error:', err);
-    res.json({title:"Error", message: "Server error."});
+    res.json({success: false, notif: {title:"Error", message: "Server error."}});
     res.end()
   } finally {
     if (conn) conn.release()
+  }
+});
+
+//Delete account
+app.delete('/user', async (req, res) => {
+  const token = req.cookies.token;
+
+  if (!token) return res.status(401).json({success: false, notif: { title: "You must be logged in" }});
+
+  let conn;
+  try {
+    const decoded = jwt.verify(token, SECRET);
+    const userId = decoded.id;
+    conn = await pool.getConnection();
+
+    const rows = await conn.query('SELECT * FROM users WHERE id = ?;', [userId]);
+
+    if (rows.length === 0) {
+      console.log('User not found');
+      res.json({success: false, notif: {title:"Error", message: "User not found."}});
+      res.end();
+    } else{
+
+      const result = await conn.query(`DELETE FROM users WHERE id = ? LIMIT 1;`, [userId])
+      console.log(result)
+      res.json({success: true, notif: {title:"Success", message: "Your account has been deleted."}});
+      res.end()
+    }
+  } catch (err) {
+    console.error('Server error:', err);
+    res.json({success: false, notif: {title:"Error", message: "Server error."}});
+    res.end()
+    } finally {
+      if (conn) conn.release()
   }
 });
 

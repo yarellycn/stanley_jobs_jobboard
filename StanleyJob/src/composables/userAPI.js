@@ -10,6 +10,8 @@ const {add} = useNotifications();
 
 export const signupOpen = ref(false);
 
+export const showDeleteAccountConfirmation = ref(false)
+
 export function signupState() {
   signupOpen.value = true;
   formOpen.value = false;
@@ -52,5 +54,13 @@ export async function getApplications(){
   }
 }
 
+export async function deleteAccount(){
+  try {
+    const result = await UserAPI.deleteAccount()
+    return result;
+  } catch (e) {
+    console.log(e);
+  }
+}
 
-export default { signupOpen, signupState, register, updateUser, updatePassword, getApplications }
+export default { signupOpen, signupState, register, updateUser, updatePassword, deleteAccount, getApplications, showDeleteAccountConfirmation }

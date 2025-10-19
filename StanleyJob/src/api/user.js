@@ -65,4 +65,15 @@ export async function updatePassword(passwordToVerify) {
   }
 }
 
-export default { register, updateUser, updatePassword, getApplications }
+export async function deleteAccount(){
+  try {
+    const result = await axios.delete(`${BASE_URL}/user`, { withCredentials: true })
+    console.log(result)
+    return result.data;
+  } catch (error) {
+      console.error('Erreur API deleteAccount:', error)
+    throw error
+  }
+}
+
+export default { register, updateUser, updatePassword, deleteAccount, getApplications }
