@@ -39,4 +39,17 @@ export async function update(id, user) {
   }
 }
 
-export default { register, update }
+export async function getApplications() {
+  try {
+    const res = await axios.get("http://localhost:3000/getApplications", {
+      withCredentials: true,
+    });
+    return res.data;
+  } catch (error) {
+    console.error("Erreur lors du fetch des jobs :", error);
+    throw error;
+  }
+  
+}
+
+export default { register, update, getApplications }

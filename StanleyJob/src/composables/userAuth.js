@@ -51,8 +51,6 @@ export function userAuth() {
     try {
       const data = await getRole()
       console.log(data);
-      // add(data);
-      // isLogged();
     } catch (e) {
       // add({title:"Error", message: "Error:", e});
     }    

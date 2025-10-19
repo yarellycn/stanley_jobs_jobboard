@@ -22,7 +22,7 @@ export function userAPI() {
       const result = await UserAPI.register(user);
       add(result);
     } catch (e) {
-      console.log(e);
+      add({title: "Error", message: "Couldn't create your account."});
     }
   }
 
@@ -31,9 +31,18 @@ export function userAPI() {
       const result = await UserAPI.update(id, user);
       add(result);
     } catch (e) {
-      console.log(e);
+      add({title: "Error", message: "Couldn't update your account."});
     }
   }
 
-  return { register,update, signupOpen, signupState};
+  async function getApplications(){
+    try{
+      const result = await UserAPI.getApplications();
+      return result;
+    } catch(e){
+      add({title: "Error", message: "Get your application's history."});
+    }
+  }
+
+  return { register,update, signupOpen, signupState, getApplications};
 }

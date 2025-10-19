@@ -438,6 +438,39 @@ app.post('/apply/public/:id', async (req, res) => {
   }
 });
 
+
+app.get('/getApplications', async(req, res) => {
+  const token = req.cookies.token;
+  if (!token) {
+    console.log("null");
+    return res.json(null);
+  }
+
+  let con
+  try {
+    con = await pool.getConnection()
+    const decoded = jwt.verify(token, process.env.SECRET_KEY);
+    const id = decoded.id;
+    const rows = await con.query(`
+      SELECT a.id, c.name, ad.title, ad.description, ad.start_date, a.statut
+      FROM applications a
+      INNER JOIN users u
+      ON u.id = a.user_id
+      INNER JOIN advertisements ad
+      ON a.advertisements_id = ad.id
+      INNER JOIN companies c
+      ON c.id = ad.company_id
+      WHERE u.id = ?;
+    `, [id]);
+    return res.json(rows);
+  } catch (err) {
+    console.log(err);
+    return res.json(null);
+  } finally {
+    if (con) con.release();
+  }
+});
+
 // Démarrage du serveur Express
 app.listen(port, () => {
   console.log(`Serveur Express lancé sur http://localhost:${port}`);
